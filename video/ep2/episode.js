@@ -248,8 +248,17 @@
   [[d("F04"), "rebuilt, matches CMS"], [d("E03"), "won, of all closed disputes"], [d("E02"), "ruled ineligible"]].forEach(([v, l], i) =>
     anim(mk(`<div style="font:760 54px/1 var(--s-font);letter-spacing:-.02em;color:var(--s-acc)">${v}</div><div style="font:500 24px/1.25 var(--s-font);color:var(--s-mut);margin-top:10px">${l}</div>`,
       "glass", Object.assign(box(80 + i * 316, 330, 288), {padding: "24px 26px"}), g7), pop(48.1 + i * .1)));
-  anim(mk(`<span class="pill acc" style="font-size:24px;padding:6px 18px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#22C55E;margin-right:10px;vertical-align:1px"></i>Live dashboard</span>`, "",
-    Object.assign(box(0, 498, 1080), {textAlign: "center"}), g7), pop(48.5));
+  // showcase: the live dashboard in the centre (the camera keeps moving inside it), two real screens floating in front
+  k.cam(49.9, 1.6, overview);
+  const shot = (src, l, tp, w, r, t0) => anim(mk(`<img src="${src}" style="display:block;width:100%;border-radius:16px">`, "",
+      Object.assign(box(l, tp, w), {borderRadius: "16px", background: "#fff", boxShadow: "0 30px 60px -18px rgba(30,27,75,.35), 0 0 0 1px rgba(99,102,241,.14)", overflow: "hidden"}), g7),
+    [[0, {o: 0, y: 60, s: .94, r: r * 2}], [t0, {o: 1, y: 0, s: 1, r: r}, .8], [t0 + 1.6, {y: -10}, 2.2], [t0 + 3.8, {y: 0}, 2.2]]);
+  shot("/video/cover/offers_c.png", 36, 690, 410, -3, 48.7);
+  shot("/video/cover/tool_c.png", 636, 760, 410, 3, 49.0);
+  const tag = (txt, l, tp, t0) => anim(mk(`<span class="pill" style="font-size:22px;padding:6px 16px;background:#fff;box-shadow:0 8px 20px -8px rgba(30,27,75,.3)">${txt}</span>`, "", box(l, tp), g7), pop(t0));
+  tag("Offers by service type", 52, 642, 49.3);
+  tag("Outcome lookup", 760, 712, 49.5);
+  tag("Data lineage &amp; filters", 400, 506, 49.1);
   anim(mk(`<div style="display:flex;align-items:center;justify-content:center;gap:22px">
         <div style="width:72px;height:72px;border-radius:20px;background:#4F46E5;color:#fff;display:grid;place-items:center;font:760 30px/1 var(--s-font);letter-spacing:.02em">${initials}</div>
         <div style="text-align:left"><div style="font:700 40px/1.1 var(--s-font)">${DATA.author}${DATA.credential ? `<span style="color:var(--s-mut);font-weight:500">, ${DATA.credential}</span>` : ""}</div>
