@@ -1,0 +1,63 @@
+/* Product-demo motion kit: stage, app window, captions, cursor, focus ring, end card.
+   Reusable across episodes: an episode only supplies its page, its timeline and its brand values below. */
+:root {
+  --k-bg: #F4F6F9;          /* stage: soft neutral */
+  --k-ink: #0B1220;         /* headline ink */
+  --k-mut: #5B6577;         /* secondary text */
+  --k-line: #E3E7EE;        /* hairlines */
+  --k-acc: #2F5BEA;         /* the one accent: a calm, saturated blue */
+  --k-acc-soft: rgba(47, 91, 234, .12);
+  --k-font: "Segoe UI Variable Display", "Segoe UI Variable Text", Inter, "Segoe UI", system-ui, sans-serif;
+  --k-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; background: var(--k-bg); }
+body { font-family: var(--k-font); color: var(--k-ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1, "lnum" 1; }
+#stage { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--k-bg); }
+
+/* captions: an eyebrow and one short headline, top of frame */
+.cap { position: absolute; left: 64px; right: 64px; will-change: transform, opacity; }
+.cap .eb { display: flex; align-items: center; gap: 12px; font: 650 19px/1 var(--k-font); letter-spacing: .09em; text-transform: uppercase; color: var(--k-acc); }
+.cap .eb i { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--k-acc); }
+.cap .eb span.step { color: var(--k-mut); font-weight: 600; letter-spacing: .06em; }
+.cap .tx { margin-top: 16px; font: 650 46px/1.13 var(--k-font); letter-spacing: -.022em; color: var(--k-ink); max-width: 940px; text-wrap: balance; }
+.cap .tx b { color: var(--k-acc); font-weight: 700; }
+.cap .tx small { display: block; margin-top: 12px; font: 470 25px/1.36 var(--k-font); letter-spacing: -.004em; color: var(--k-mut); max-width: 900px; }
+
+/* opening title: the project, introduced like a product */
+#title { position: absolute; left: 72px; right: 72px; opacity: 0; }
+#title .eb { display: flex; align-items: center; gap: 12px; font: 650 19px/1 var(--k-font); letter-spacing: .1em; text-transform: uppercase; color: var(--k-acc); }
+#title .eb i { display: block; width: 8px; height: 8px; border-radius: 2px; background: var(--k-acc); }
+#title .t { margin-top: 26px; font: 720 82px/1.02 var(--k-font); letter-spacing: -.035em; color: var(--k-ink); max-width: 900px; }
+#title .rule { margin-top: 34px; width: 64px; height: 3px; border-radius: 2px; background: var(--k-acc); transform-origin: 0 50%; }
+#title .s { margin-top: 30px; font: 450 30px/1.38 var(--k-font); letter-spacing: -.008em; color: var(--k-mut); max-width: 860px; }
+#title .m { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
+#title .m span { font: 550 17px/1 var(--k-font); color: #4A5568; padding: 9px 12px; border: 1px solid var(--k-line); border-radius: 8px; background: #fff; }
+
+/* app window: a real page in an iframe, framed like a desktop app */
+#win { position: absolute; background: #fff; overflow: hidden; border: 1px solid #DCE1EA; box-shadow: 0 1px 2px rgba(11,18,32,.06), 0 24px 60px -28px rgba(11,18,32,.28); will-change: left, top, width, height; }
+#win .bar { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: #FAFBFC; border-bottom: 1px solid var(--k-line); display: flex; align-items: center; padding: 0 16px; gap: 8px; z-index: 3; }
+#win .bar i { width: 11px; height: 11px; border-radius: 50%; background: #E1E5EC; }
+#win .bar span { position: absolute; left: 0; right: 0; text-align: center; font: 550 14px/1 var(--k-font); color: #8A93A3; letter-spacing: .01em; }
+#win .vp { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; overflow: hidden; background: #fff; }
+#win iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+#win .ov { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.ring { position: absolute; border: 2px solid var(--k-acc); border-radius: 12px; box-shadow: 0 0 0 6px var(--k-acc-soft); opacity: 0; }
+
+/* cursor: a plain system-style arrow; clicks show a small press and one ripple */
+#cursor { position: absolute; left: 0; top: 0; width: 30px; height: 30px; z-index: 30; pointer-events: none; opacity: 0; will-change: transform; }
+#cursor svg { position: absolute; left: 0; top: 0; filter: drop-shadow(0 2px 3px rgba(11,18,32,.25)); transform-origin: 3px 3px; }
+#cursor .rip { position: absolute; left: 3px; top: 3px; width: 0; height: 0; border-radius: 50%; border: 2px solid var(--k-acc); transform: translate(-50%, -50%); opacity: 0; }
+
+/* end card */
+#end { position: absolute; left: 64px; right: 64px; opacity: 0; }
+#end .t { font: 720 60px/1.04 var(--k-font); letter-spacing: -.032em; max-width: 900px; text-wrap: balance; }
+#end .s { margin-top: 16px; font: 450 28px/1.35 var(--k-font); color: var(--k-mut); max-width: 900px; }
+#end .row { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+#end .row span { font: 600 21px/1 var(--k-font); padding: 13px 18px; border-radius: 10px; border: 1px solid #D5DBE5; background: #fff; color: var(--k-ink); }
+#end .row span.p { background: var(--k-acc); border-color: var(--k-acc); color: #fff; }
+#end .by { margin-top: 26px; font: 500 21px/1.3 var(--k-font); color: var(--k-mut); }
+#end .by b { color: var(--k-ink); font-weight: 650; }
+
+/* progress: a thin line at the bottom, like a player scrubber */
+#prog { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--k-acc); z-index: 31; }

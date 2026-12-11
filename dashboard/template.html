@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Federal IDR: what's behind the 85% | Kameron Jackson</title>
+<meta name="description" content="Providers win 85% of federal IDR payment determinations. A rebuild of CMS's public No Surprises Act data, what is inside that number, and what a practice should check before filing.">
+<style>
+/*__TOKENS_CSS__*/
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* charts draw in: each bar grows from its baseline when a chart is drawn or redrawn (filters, toggles) */
+@keyframes bar-in { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) { svg.hb rect[data-tip] { transform-box: fill-box; transform-origin: 0 50%; animation: bar-in 520ms cubic-bezier(.2,.7,.2,1) both; } }
+body { margin: 0; font-family: var(--font); color: var(--c-ink); background: var(--c-surface-alt); line-height: var(--lh-body); font-size: var(--fs-md); }
+a { color: var(--c-accent); }
+html { scroll-padding-top: 88px; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--c-surface); padding: 8px 12px; z-index: 100; }
+.skip:focus { left: 8px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--sp-6); }
+header.hero { color: var(--c-ink); padding: var(--sp-6) 0 0; }
+.brandbar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-6); flex-wrap: wrap; }
+.wordmark { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-strong); font-size: var(--fs-lg); letter-spacing: .2px; }
+.wordmark i { width: 14px; height: 14px; background: var(--grad); display: inline-block; border-radius: 4px; }
+.wordmark .role { font-weight: var(--fw-regular); color: var(--c-ink-muted); font-size: var(--fs-md); }
+.badge-ph { font-size: var(--fs-xs); color: var(--c-ink-muted); border: 1px solid var(--c-border); background: rgba(255,255,255,.7); border-radius: var(--r-pill); padding: 2px 10px; }
+.switch { display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: rgba(255,255,255,.8); border: 1px solid var(--c-border); box-shadow: var(--shadow-card); backdrop-filter: blur(12px); }
+.switch a { text-decoration: none; color: var(--c-ink-muted); font-size: var(--fs-sm); font-weight: var(--fw-strong); padding: 6px 14px; border-radius: var(--r-pill); transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.switch a:hover { color: var(--c-accent); }
+.switch a[aria-current="page"] { background: var(--c-accent-soft); color: var(--c-accent); }
+.eyebrow { font-weight: 650; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 var(--sp-2); color: var(--c-accent); display: inline-block; }
+h1 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.18; letter-spacing: -.02em; margin: 0 0 var(--sp-3); font-weight: 650; max-width: 880px; }
+.summary { color: var(--c-ink-muted); max-width: 900px; font-size: var(--fs-md); margin: 0 0 var(--sp-5); }
+.summary b { color: var(--c-ink); font-weight: var(--fw-strong); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); }
+.kpi { position: relative; overflow: hidden; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--sp-4); text-align: left; color: var(--c-ink); font: inherit; cursor: pointer; box-shadow: var(--shadow-card);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease), border-color var(--dur-fast) var(--ease); }
+.kpi:hover { border-color: #C7D2FE; transform: translateY(var(--lift)); box-shadow: var(--shadow-lift); }
+.kpi:active { transform: scale(var(--press)); }
+.kpi .v { font-size: var(--fs-2xl); font-weight: 650; letter-spacing: -.02em; line-height: 1.1; color: var(--c-accent); font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: var(--fs-sm); color: var(--c-ink); margin-top: var(--sp-1); }
+.kpi .ci { font-size: var(--fs-xs); color: var(--c-ink-muted); margin-top: var(--sp-2); }
+.kpi .src { font-size: var(--fs-xs); color: var(--c-accent); margin-top: var(--sp-1); text-decoration: underline; text-underline-offset: 2px; }
+.filters { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--c-border); }
+.filters .wrap { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: end; padding-top: 10px; padding-bottom: 10px; }
+.crumb { align-self: center; margin-right: var(--sp-3); min-width: 150px; font-size: var(--fs-sm); color: var(--c-ink-muted); white-space: nowrap; }
+.crumb b { color: var(--c-ink); font-weight: var(--fw-strong); }
+.f { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-xs); color: var(--c-ink-muted); font-weight: var(--fw-strong); }
+.f select, .f input[type=number] { font: inherit; font-size: var(--fs-sm); color: var(--c-ink); padding: 6px 8px; border: 1px solid var(--c-border); border-radius: var(--r-sm); background: var(--c-surface); min-width: 110px; }
+.f input[type=number] { width: 84px; min-width: 0; }
+.chk { flex-direction: row; align-items: center; gap: 6px; font-size: var(--fs-sm); color: var(--c-ink); padding-bottom: 6px; }
+.chk input { width: 18px; height: 18px; accent-color: var(--c-accent); }
+.btn { font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-strong); border-radius: var(--r-sm); padding: 8px 14px; border: 1px solid #C7D2FE; background: var(--c-surface); color: var(--c-accent); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.btn:hover { background: var(--c-accent-soft); }
+.btn:active { transform: scale(var(--press)); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--grad-btn); color: #fff; border: 0; }
+.btn.primary:hover { box-shadow: var(--shadow-lift); }
+.count-chip { margin-left: auto; font-size: var(--fs-sm); color: var(--c-ink-muted); align-self: center; }
+main section { padding: var(--sp-7) 0 0; }
+main section + section { border-top: 1px solid var(--c-border); margin-top: var(--sp-7); padding-top: var(--sp-6); }
+h2 { font-size: var(--fs-xl); line-height: var(--lh-tight); margin: 0 0 var(--sp-2); font-weight: var(--fw-strong); }
+.sub { color: var(--c-ink-muted); margin: 0 0 var(--sp-4); font-size: var(--fs-sm); }
+.card { min-width: 0; overflow-wrap: anywhere; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(15,23,42,.04); padding: var(--sp-5); transition: box-shadow var(--dur-base) var(--ease); }
+.grid2 { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: var(--sp-5); }
+.chart-title { font-size: var(--fs-lg); font-weight: var(--fw-strong); margin: 0 0 var(--sp-1); line-height: 1.3; }
+.chart-sub { font-size: var(--fs-sm); color: var(--c-ink-muted); margin: 0 0 var(--sp-3); }
+.chart-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-top: var(--sp-3); font-size: var(--fs-xs); color: var(--c-ink-muted); }
+.linkbtn { font: inherit; font-size: var(--fs-sm); background: none; border: 0; color: var(--c-accent); cursor: pointer; padding: 8px 0; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; font-weight: var(--fw-strong); }
+svg text { font-family: var(--font); }
+.controls { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--sp-3); }
+.controls input[type=range] { flex: 1; min-width: 160px; accent-color: var(--c-accent); }
+.yearlabel { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); min-width: 48px; }
+.toggle { display: inline-flex; border: 1px solid var(--c-border); border-radius: var(--r-pill); overflow: hidden; }
+.toggle button { font: inherit; font-size: var(--fs-sm); border: 0; background: var(--c-surface); color: var(--c-ink); padding: 6px 14px; cursor: pointer; }
+.toggle button { transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.toggle button[aria-pressed=true] { background: var(--c-accent-soft); color: var(--c-accent); box-shadow: inset 0 0 0 1px #C7D2FE; }
+.callout { border-left: 4px solid var(--c-accent); background: var(--c-surface-alt); padding: var(--sp-3) var(--sp-4); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--fs-sm); }
+.callout.warn { border-color: var(--c-status-active); }
+.callout h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-md); }
+.chip { display: inline-block; font-size: var(--fs-xs); font-weight: var(--fw-strong); border-radius: var(--r-pill); padding: 2px 10px; border: 1px solid var(--c-border); background: var(--c-surface); color: var(--c-ink); }
+button.chip { cursor: pointer; font-family: inherit; }
+@media (max-width: 560px) { button.chip { min-height: 32px; padding: 6px 12px; } #tl-scrub { height: 32px; } }
+button.chip:hover { border-color: var(--c-accent); color: var(--c-accent); }
+.chip.fact { background: var(--c-sky-100); border-color: #BAE6FD; color: var(--c-sky-700); }
+.chip.interpretation { background: var(--c-indigo-100); border-color: #C7D2FE; color: var(--c-accent); }
+.chip.hypothesis { background: var(--c-violet-100); border-color: #DDD6FE; color: var(--c-violet-800); }
+.chip.recommendation { background: var(--grad-btn); border-color: transparent; color: #fff; }
+.rank { list-style: none; padding: 0; margin: 0; position: relative; }
+.rank li { display: grid; grid-template-columns: 28px minmax(150px, 1.4fr) 2fr 90px; gap: var(--sp-3); align-items: center; padding: 8px 0; border-bottom: 1px solid var(--c-border); transition: transform var(--dur-base) var(--ease); }
+.rank .n { font-weight: var(--fw-strong); color: var(--c-ink-muted); font-variant-numeric: tabular-nums; }
+.rank .nm { font-size: var(--fs-sm); font-weight: var(--fw-strong); }
+.rank .nm small { display: block; font-weight: var(--fw-regular); color: var(--c-ink-muted); }
+.bar { height: 12px; background: var(--c-surface-alt); border-radius: var(--r-pill); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--c-neutral-series); border-radius: var(--r-pill); transition: width var(--dur-base) var(--ease); }
+.bar > span.hi { background: var(--grad); }
+.rank .meta { font-size: var(--fs-xs); color: var(--c-ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.score-h { display: grid; grid-template-columns: 28px minmax(150px, 1.4fr) 2fr 90px; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--c-ink-muted); font-weight: var(--fw-strong); padding-bottom: 4px; border-bottom: 1px solid var(--c-border); }
+details { border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: var(--sp-3) var(--sp-4); background: var(--c-surface); margin-top: var(--sp-3); }
+details summary { cursor: pointer; font-weight: var(--fw-strong); font-size: var(--fs-sm); }
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--c-border); vertical-align: top; }
+th { color: var(--c-ink-muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .5px; }
+/* data lineage: two source tables -> join on product NDC -> joined rows -> roll-up to the headline */
+.lin { position: relative; display: grid; gap: 56px; margin-top: var(--sp-4); }
+.lin-src { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); }
+.lin-t { padding: var(--sp-4); position: relative; z-index: 1; transition: opacity 420ms var(--ease); }
+.lin-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); margin-bottom: var(--sp-2); }
+.lin-h b { font-size: var(--fs-md); } .lin-h span { font-size: var(--fs-xs); color: var(--c-ink-muted); white-space: nowrap; }
+.lin-t table { font-size: 13px; } .lin-t td { font-variant-numeric: tabular-nums; white-space: nowrap; } .lin-t th { font-size: 11px; white-space: nowrap; }
+.lin-f { margin: var(--sp-2) 0 0; font-size: var(--fs-xs); color: var(--c-ink-muted); overflow-wrap: anywhere; }
+.lin .k { border-radius: 4px; padding: 0 2px; transition: background 380ms var(--ease), color 380ms var(--ease); }
+.lin[data-step="2"] .k, .lin[data-step="3"] .k { background: var(--c-accent-soft); color: var(--c-accent); font-weight: var(--fw-strong); }
+.lin-key { justify-self: center; position: relative; z-index: 1; background: var(--c-surface); border: 1px solid #C7D2FE; border-radius: var(--r-pill); padding: 10px 18px; font-size: var(--fs-sm); transition: opacity 420ms var(--ease); }
+.lin-key code { font-size: 13px; }
+#lin-steps { counter-reset: lstep; } #lin-steps button::before { counter-increment: lstep; content: counter(lstep) " · "; }
+#lin-j { justify-self: center; width: min(100%, 780px); }
+#lin-roll { justify-self: center; width: min(100%, 840px); }
+.lin-roll { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: var(--sp-3); position: relative; z-index: 1; transition: opacity 420ms var(--ease); }
+.lin-roll button { font: inherit; text-align: left; cursor: pointer; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--sp-4); box-shadow: var(--shadow-card); }
+.lin-roll button:hover { border-color: var(--c-accent); }
+.lin-roll b { display: block; font-size: var(--fs-xl); color: var(--c-accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lin-roll span { font-size: var(--fs-sm); color: var(--c-ink-muted); }
+.lin-roll i { align-self: center; font-style: normal; color: var(--c-accent); font-size: 22px; }
+.lin-ar { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+.lin-ar path { fill: none; stroke: var(--c-accent); stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset 760ms cubic-bezier(.3,.7,.2,1); }
+.lin-ar path.head { stroke-width: 2; }
+.lin[data-step="1"] #lin-key, .lin[data-step="1"] #lin-j, .lin[data-step="1"] #lin-roll, .lin[data-step="2"] #lin-roll { opacity: .16; }
+@media (max-width: 760px) { .lin-src { grid-template-columns: 1fr; } .lin-roll { grid-template-columns: 1fr; } .lin-roll i { transform: rotate(90deg); justify-self: center; } .lin-t { overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .lin-ar path, .lin-t, .lin-key, .lin-roll, .lin .k { transition: none; } }
+.hyp { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); }
+.hyp .card h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-md); }
+.verdict { font-size: var(--fs-lg); font-weight: var(--fw-strong); margin: var(--sp-1) 0 var(--sp-2); }
+.v-supported { color: var(--c-status-resolved); } .v-directional, .v-partly { color: var(--c-status-active); } .v-not { color: var(--c-status-danger); } .v-unknown { color: var(--c-status-discontinued); }
+.recs { display: grid; gap: var(--sp-4); counter-reset: r; }
+.rec { display: grid; grid-template-columns: 48px 1fr; gap: var(--sp-4); align-items: start; }
+.rec .num { width: 40px; height: 40px; border-radius: 12px; background: var(--grad-btn); color: #fff; display: grid; place-items: center; font-weight: var(--fw-strong); }
+.rec p { margin: 0 0 var(--sp-2); }
+.rec .tags { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; }
+.unknown { border: 2px dashed var(--c-status-discontinued); border-radius: var(--r-md); padding: var(--sp-5); background: var(--c-surface); }
+.unknown ul { margin: var(--sp-2) 0 0; padding-left: 20px; }
+.cta { background: var(--c-surface); color: var(--c-ink); border: 1px solid var(--c-border); border-radius: var(--r-md); padding: var(--sp-5); display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--sp-5); align-items: center; margin: var(--sp-7) 0; }
+.cta p { color: var(--c-ink-muted); margin: 0; }
+.cta .btn.primary { font-size: var(--fs-md); padding: 12px 20px; text-decoration: none; display: inline-block; text-align: center; }
+.cta .note { font-size: var(--fs-xs); margin-top: var(--sp-2); color: var(--c-ink-muted); }
+footer { padding: var(--sp-5) 0 var(--sp-7); font-size: var(--fs-xs); color: var(--c-ink-muted); }
+.drawer-back { position: fixed; inset: 0; background: rgba(15,23,42,.30); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity var(--dur-base) var(--ease); z-index: 40; }
+.drawer-back.open { opacity: 1; pointer-events: auto; }
+aside.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(560px, 100%); background: var(--c-surface); box-shadow: var(--shadow-drawer); transform: translateX(100%); transition: transform var(--dur-slow) var(--ease-emph); z-index: 50; border-radius: var(--r-lg) 0 0 var(--r-lg); display: flex; flex-direction: column; visibility: hidden; }
+aside.drawer.open { transform: none; visibility: visible; }
+.drawer header { display: flex; justify-content: space-between; align-items: start; gap: var(--sp-3); padding: var(--sp-5); border-bottom: 1px solid var(--c-border); }
+.drawer header h2 { font-size: var(--fs-lg); }
+.drawer .body { padding: var(--sp-5); overflow: auto; }
+.drawer dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; font-size: var(--fs-sm); margin: 0; }
+.drawer dt { color: var(--c-ink-muted); font-weight: var(--fw-strong); }
+.drawer dd { margin: 0; word-break: break-word; }
+.drawer pre { background: var(--c-navy); color: #E6EDF5; padding: var(--sp-3); border-radius: var(--r-sm); font-size: 12px; overflow: auto; line-height: 1.45; max-height: 320px; }
+.drawer pre mark { background: rgba(125,211,252,.22); color: #fff; }
+.drawer ul { margin: 0; padding-left: 18px; }
+.closebtn { font: inherit; font-size: var(--fs-lg); background: none; border: 1px solid var(--c-border); border-radius: var(--r-sm); width: 36px; height: 36px; cursor: pointer; color: var(--c-ink); }
+.ctx { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+.ctx .card { padding: var(--sp-4); }
+.ctx .big { font-size: var(--fs-xl); font-weight: 650; color: var(--c-accent); }
+.ctx small { color: var(--c-ink-muted); display: block; margin-top: var(--sp-1); font-size: var(--fs-xs); }
+.legend-inline { display: flex; gap: var(--sp-4); flex-wrap: wrap; font-size: var(--fs-xs); color: var(--c-ink-muted); }
+.legend-inline span::before { content: ""; display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; background: currentColor; }
+.empty { padding: var(--sp-5); text-align: center; color: var(--c-ink-muted); font-size: var(--fs-sm); }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .grid2, .cta { grid-template-columns: minmax(0,1fr); }
+  .filters { position: static; }
+  .crumb { display: none; }
+  html { scroll-padding-top: 16px; }
+  .hyp, .ctx { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 var(--sp-4); }
+  .kpi .v { font-size: var(--fs-xl); }
+  .hyp, .ctx { grid-template-columns: 1fr; }
+  .rank li, .score-h { grid-template-columns: 24px 1fr 70px; }
+  .rank li .bar, .score-h .bh { display: none; }
+  .count-chip { margin-left: 0; width: 100%; }
+  .drawer dl { grid-template-columns: 1fr; }
+  .card { padding: var(--sp-4); }
+}
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--sp-5); margin-top: var(--sp-5); }
+@media (max-width: 960px) { .grid3 { grid-template-columns: minmax(0,1fr); } }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--c-surface-alt); border: 1px solid var(--c-border); }
+.seg button { border: 0; background: transparent; font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-strong); padding: 6px 14px; border-radius: var(--r-pill); cursor: pointer; color: var(--c-ink-muted); }
+.seg button[aria-pressed="true"] { background: var(--c-surface); color: var(--c-accent); box-shadow: var(--shadow-card); }
+.lgd { display: flex; gap: 16px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--c-ink-muted); margin: 6px 0 2px; }
+.lgd i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.kpis3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--sp-3); }
+.kpis3 button { text-align: left; font: inherit; cursor: pointer; background: var(--c-surface-alt); border: 1px solid var(--c-border); border-radius: var(--r-md, 12px); padding: 14px; }
+.kpis3 b { display: block; font-size: 24px; white-space: nowrap; letter-spacing: -.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpis3 span { font-size: var(--fs-xs); color: var(--c-ink-muted); line-height: 1.35; display: block; margin-top: 4px; }
+.so { margin-top: var(--sp-3); padding: 12px 14px; border-radius: var(--r-sm); background: var(--c-indigo-100); font-size: var(--fs-sm); }
+.so b.k { font-size: var(--fs-xs); letter-spacing: .12em; color: var(--c-accent); margin-right: 8px; }
+#ptip { position: fixed; z-index: 60; pointer-events: none; background: #0F172A; color: #fff; font-size: 12px; line-height: 1.4; padding: 8px 10px; border-radius: 8px; max-width: 280px; opacity: 0; transition: opacity .12s; box-shadow: 0 8px 24px rgba(15,23,42,.25); }
+#sh-out details { border: 0; padding: 0; margin: 0; background: none; box-shadow: none; }
+#sh-out details summary { cursor: pointer; font-weight: var(--fw-strong); padding: 0; }
+#sh-out details ul { list-style: none; margin: 8px 0 2px; padding: 0; font-size: var(--fs-xs); color: var(--c-ink-muted); max-height: 360px; overflow: auto; }
+#sh-out details li { padding: 5px 0; border-top: 1px solid var(--c-border); line-height: 1.4; }
+#sh-out details li b { display: inline-block; min-width: 78px; color: var(--c-ink); }
+.shelf { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,2.2fr); gap: var(--sp-5); }
+@media (max-width: 900px) { .shelf { grid-template-columns: minmax(0,1fr); } }
+#sh-out table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+#sh-out th { text-align: left; font-size: var(--fs-xs); font-weight: var(--fw-strong); color: var(--c-ink-muted); text-transform: uppercase; letter-spacing: .04em; padding: 8px 10px; border-bottom: 1px solid var(--c-border); white-space: nowrap; }
+#sh-out td { padding: 10px; border-bottom: 1px solid var(--c-border); vertical-align: top; }
+#sh-out td:first-child, #sh-out td:nth-child(3), #sh-out td:nth-child(4), #sh-out td:nth-child(5) { white-space: nowrap; }
+#sh-out td:nth-child(4), #sh-out td:nth-child(5), #sh-out th:nth-child(4), #sh-out th:nth-child(5) { text-align: right; font-variant-numeric: tabular-nums; }
+.shelf textarea { width: 100%; min-height: 220px; font: inherit; font-size: var(--fs-sm); line-height: 1.6; border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: var(--sp-3); resize: vertical; background: var(--c-surface); color: var(--c-ink); }
+.shelf textarea:focus { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.shelf .row { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-top: var(--sp-3); }
+.sh-sum { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+.sh-sum div { flex: 1; min-width: 110px; background: var(--c-surface-alt); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: var(--sp-3); }
+.sh-sum b { display: block; font-size: var(--fs-xl); font-variant-numeric: tabular-nums; }
+.sh-sum span { font-size: var(--fs-xs); color: var(--c-ink-muted); }
+.st { display: inline-block; font-size: var(--fs-xs); font-weight: var(--fw-strong); border-radius: var(--r-pill); padding: 2px 10px; white-space: nowrap; }
+.st-a { background: var(--c-amber-100); color: var(--c-amber-800); } .st-d { background: #F1F5F9; color: #475569; } .st-r { background: #CCFBF1; color: var(--c-status-resolved); } .st-n { background: var(--c-surface-alt); color: var(--c-ink-muted); }
+@media (max-width: 860px) { .shelf { grid-template-columns: 1fr; } }
+main { counter-reset: fnd; }
+.kicker { white-space: nowrap; display: block; margin: 0 0 6px; font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; color: var(--c-accent); }
+.kicker.f::after { counter-increment: fnd; content: " " counter(fnd); }
+.hyp-g { grid-column: 1 / -1; margin: var(--sp-2) 0 -4px; font-size: var(--fs-sm); font-weight: var(--fw-strong); color: var(--c-ink-muted); }
+/* ---------- compact top bar */
+.filters .f { font-size: 11px; }
+.filters .f select, .filters .f input[type=number] { font-size: 13px; padding: 5px 8px; min-width: 0; }
+.filters #f-cat { max-width: 170px; } .filters #f-form { max-width: 130px; } .filters #f-status { max-width: 150px; }
+.filters .f input[type=number] { width: 70px; }
+.filters .chk { font-size: 13px; padding-bottom: 5px; }
+.filters .btn { font-size: 13px; padding: 5px 12px; }
+.filters .count-chip { font-size: 11px; max-width: 170px; line-height: 1.3; }
+#inj-sens th { white-space: nowrap; }
+#rules-table td:first-child, #rules-table td:nth-child(3) { white-space: nowrap; } #rules-table table { font-size: 13px; }
+@media (max-width: 1400px) { .crumb { display: none; } }
+@media (max-width: 560px) { .filters .wrap { display: grid; grid-template-columns: 1fr 1fr; } .filters .f select, .filters #f-cat { max-width: none; width: 100%; } .filters .count-chip { grid-column: 1 / -1; max-width: none; } }
+/* ---------- app shell: sidebar navigation + content column */
+.app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--c-surface); border-right: 1px solid var(--c-border); display: flex; flex-direction: column; padding: var(--sp-4) var(--sp-3); }
+.side-brand { display: flex; gap: 10px; align-items: center; padding: var(--sp-2) var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--c-border); margin-bottom: var(--sp-3); }
+.side-brand i { width: 30px; height: 30px; border-radius: 8px; background: var(--grad-btn); flex: none; }
+.side-brand b { display: block; font-size: var(--fs-sm); line-height: 1.25; }
+.side-brand span { display: block; font-size: var(--fs-xs); color: var(--c-ink-muted); }
+.side-nav p { margin: var(--sp-4) var(--sp-2) 6px; font-size: 11px; font-weight: var(--fw-strong); text-transform: uppercase; letter-spacing: .08em; color: var(--c-ink-muted); }
+.side-nav p:first-child { margin-top: 0; }
+.side-nav a { position: relative; display: block; padding: 7px 10px; border-radius: var(--r-sm); font-size: var(--fs-sm); color: var(--c-ink); text-decoration: none; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.side-nav a:hover { background: var(--c-surface-alt); }
+.side-nav a[aria-current="true"] { background: var(--c-accent-soft); color: var(--c-accent); font-weight: var(--fw-strong); }
+.side-foot { margin-top: auto; padding: var(--sp-4) var(--sp-2) 0; border-top: 1px solid var(--c-border); font-size: var(--fs-xs); color: var(--c-ink-muted); display: grid; gap: 4px; }
+.side-foot b { color: var(--c-ink); }
+.asof { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--c-ink-muted); border: 1px solid var(--c-border); background: var(--c-surface); border-radius: var(--r-pill); padding: 3px 10px; margin-bottom: var(--sp-3); }
+.asof i { width: 7px; height: 7px; border-radius: 50%; background: var(--c-status-resolved); }
+.ov { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--sp-5); margin-top: var(--sp-5); }
+.kf { list-style: none; margin: 0; padding: 0; }
+.kf li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--sp-3); padding: 12px 0; border-top: 1px solid var(--c-border); font-size: var(--fs-sm); }
+.kf li:first-child { border-top: 0; padding-top: 4px; }
+.kf .kt { font-size: var(--fs-xs); font-weight: var(--fw-strong); color: var(--c-ink-muted); text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
+.kf .linkbtn { padding: 0; min-height: 0; font-size: var(--fs-xs); margin-left: 6px; }
+.flow { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap: 6px; align-items: center; margin: var(--sp-2) 0 var(--sp-4); }
+.flow button { font: inherit; text-align: left; cursor: pointer; background: var(--c-surface-alt); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: 10px 8px; }
+.flow button:hover { border-color: var(--c-accent); }
+.flow b { display: block; white-space: nowrap; overflow-wrap: normal; font-size: clamp(15px, 1.25vw, 20px); color: var(--c-accent); font-variant-numeric: tabular-nums; }
+.flow span { font-size: 11px; color: var(--c-ink-muted); line-height: 1.3; display: block; }
+.flow i { font-style: normal; color: var(--c-ink-muted); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--fs-sm); }
+.checks li { display: flex; gap: 10px; align-items: baseline; }
+.checks li::before { content: "✓"; color: var(--c-status-resolved); font-weight: 700; }
+.checks .ids { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+@media (max-width: 1100px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--c-border); padding: var(--sp-3) var(--sp-4); }
+  .side-brand { border-bottom: 0; padding-bottom: var(--sp-2); margin-bottom: 0; }
+  .side-nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+  .side-nav p, .side-foot { display: none; }
+  .side-nav a { white-space: nowrap; }
+}
+@media (max-width: 900px) { .ov { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .kf li { grid-template-columns: 1fr; gap: 2px; } .flow { grid-template-columns: 1fr; } .flow i { display: none; } }
+/* ---------- episode 2 additions */
+.filters #f-cat { max-width: 190px; } .filters #f-state { max-width: 110px; } .filters #f-oc { max-width: 170px; } .filters #f-q { max-width: 140px; }
+.disclaimer { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-xs); color: var(--c-ink-muted); border: 1px solid var(--c-border); background: var(--c-surface); border-radius: var(--r-sm); padding: 8px 12px; margin: 0 0 var(--sp-4); max-width: 900px; }
+.disclaimer b { color: var(--c-ink); }
+.lin-t td.num { text-align: right; }
+.stack { display: grid; gap: 10px; }
+.stack .row { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; align-items: center; font-size: var(--fs-sm); }
+.stack .seg { display: flex; height: 34px; border-radius: 8px; overflow: hidden; background: var(--c-surface-alt); border: 0; padding: 0; gap: 0; }
+.stack .seg span { display: block; height: 100%; transform-origin: 0 50%; }
+@media (prefers-reduced-motion: no-preference) { .stack .seg span { animation: bar-in 560ms cubic-bezier(.2,.7,.2,1) both; } }
+.tool { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: var(--sp-5); }
+.tool .f { margin-bottom: var(--sp-3); font-size: var(--fs-sm); }
+.tool .f select { width: 100%; font-size: var(--fs-md); padding: 9px 10px; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.tres > div { background: var(--c-surface-alt); border: 1px solid var(--c-border); border-radius: var(--r-sm); padding: var(--sp-3); }
+.tres b { display: block; font-size: var(--fs-xl); font-variant-numeric: tabular-nums; color: var(--c-accent); line-height: 1.15; }
+.tres span { display: block; font-size: var(--fs-xs); color: var(--c-ink-muted); margin-top: 4px; line-height: 1.35; }
+.tres small { display: block; font-size: 11px; color: var(--c-ink-muted); margin-top: 4px; }
+.tq { font-size: var(--fs-md); font-weight: var(--fw-strong); margin: 0 0 var(--sp-3); }
+.tq em { font-style: normal; color: var(--c-accent); }
+.tcmp { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--c-ink-muted); }
+@media (max-width: 900px) { .tool { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .tres { grid-template-columns: 1fr 1fr; } }
+.hyp { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .hyp { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .hyp { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+<aside class="side" aria-label="Dashboard sections">
+  <div class="side-brand"><i aria-hidden="true"></i><div><b>Inside the Federal IDR</b><span>Public CMS data</span></div></div>
+  <nav class="side-nav" id="side-nav" aria-label="Sections">
+    <p>Overview</p>
+    <a href="#overview">Summary</a>
+    <a href="#lineage">Where the numbers come from</a>
+    <p>Findings</p>
+    <a href="#eligibility">Eligibility comes first</a>
+    <a href="#prevail">Who prevails</a>
+    <a href="#offers">Winning offers vs. the QPA</a>
+    <a href="#time">Time to a decision</a>
+    <a href="#size">Practice size</a>
+    <p>For a practice</p>
+    <a href="#tool">Check a dispute type</a>
+    <a href="#recommendations">Before you file</a>
+    <p>Evidence</p>
+    <a href="#hypotheses">Analysis plan and results</a>
+    <a href="#context">Cited context</a>
+    <a href="#method">Methodology</a>
+  </nav>
+  <div class="side-foot"><span><b id="author"></b></span><span id="role"></span><span>CMS data released <span data-meta="as_of_pretty"></span></span></div>
+</aside>
+<div class="col">
+
+<nav class="filters" aria-label="Filters">
+  <div class="wrap">
+    <span class="crumb" aria-hidden="true">Federal IDR / <b id="crumb">Summary</b></span>
+    <label class="f">Period
+      <select id="f-q"><option value="*">Jul–Dec 2025</option><option value="2025 Q3">2025 Q3</option><option value="2025 Q4">2025 Q4</option></select>
+    </label>
+    <label class="f">Service type
+      <select id="f-cat"><option value="*">All service types</option></select>
+    </label>
+    <label class="f">State
+      <select id="f-state"><option value="*">All states</option></select>
+    </label>
+    <label class="f">Outcome
+      <select id="f-oc"><option value="*">All outcomes</option><option value="P">Provider side prevailed</option><option value="H">Plan prevailed</option></select>
+    </label>
+    <button class="btn" id="f-reset" type="button">Reset</button>
+    <span class="count-chip" id="count" aria-live="polite"></span>
+  </div>
+</nav>
+
+<header class="hero" id="overview">
+  <div class="wrap">
+    <span class="asof"><i aria-hidden="true"></i>CMS data released <span data-meta="as_of_pretty"></span> · <span data-meta="period"></span></span>
+    <p class="eyebrow">Analysis · Public CMS data · No Surprises Act</p>
+    <h1 id="question"></h1>
+    <p class="summary" id="summary"></p>
+    <p class="disclaimer"><b>Not legal or billing advice.</b> <span>Aggregate public data only. No clinician, practice, plan or IDR entity is named, ranked or profiled.</span></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="ov">
+      <div class="card"><p class="chart-title">Key findings</p><p class="chart-sub">Each one opens its source and the code that computed it.</p><ol class="kf" id="kf"></ol></div>
+      <div class="card"><p class="chart-title">From raw files to the headline</p><p class="chart-sub">CMS's public line-item file, joined to CMS's own service-type table on the service code. <a href="#lineage">See the join</a></p>
+        <div class="flow" id="flow"></div>
+        <p class="chart-title" style="font-size:var(--fs-md)">Checks on these numbers</p>
+        <ul class="checks" id="checks"></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+<section id="lineage" aria-labelledby="li-h">
+  <p class="kicker">The data</p>
+  <h2 id="li-h">Where the numbers come from</h2>
+  <p class="sub" id="lin-sub"></p>
+  <div class="toggle" id="lin-steps" role="group" aria-label="Show the data lineage step by step">
+    <button type="button" data-lstep="1" aria-pressed="false">Two public files</button><button type="button" data-lstep="2" aria-pressed="false">Join on service code</button><button type="button" data-lstep="3" aria-pressed="true">Roll up to the headline</button>
+  </div>
+  <div class="lin" id="lin" data-step="3">
+    <svg class="lin-ar" id="lin-ar" aria-hidden="true"></svg>
+    <div class="lin-src"><div class="card lin-t" id="lin-a"></div><div class="card lin-t" id="lin-b"></div></div>
+    <div class="lin-key" id="lin-key"></div>
+    <div class="card lin-t" id="lin-j"></div>
+    <div class="lin-roll" id="lin-roll"></div>
+  </div>
+</section>
+
+<section id="eligibility" aria-labelledby="el-h">
+  <p class="kicker f">Finding</p>
+  <h2 id="el-h">The 85% only counts disputes that reached a decision</h2>
+  <p class="sub">Before any decision, the certified IDR entity has to rule the dispute eligible. CMS's own tables show how many closed disputes never got that far. These totals come from CMS's supplemental tables, so the filters don't apply here.</p>
+  <div class="grid2">
+    <div class="card">
+      <p class="chart-title" data-statement="E03"></p>
+      <p class="chart-sub">Every dispute closed in the quarter, by how it closed</p>
+      <div class="lgd" id="el-lgd"></div>
+      <div class="stack" id="el-chart"></div>
+      <div class="chart-foot"><span>Source: CMS supplemental Tables 5 and 12</span><button class="linkbtn" data-claim="E03" type="button">Where this comes from</button></div>
+    </div>
+    <div class="card">
+      <p class="chart-title">Eligibility, in three numbers</p>
+      <div class="kpis3" id="el-kpis"></div>
+      <div class="so"><b class="k">SO WHAT</b><span data-statement="REC1"></span> <button class="chip recommendation" data-claim="REC1" type="button">REC1</button></div>
+      <p class="sub" style="margin-top:var(--sp-4)"><button class="chip" data-claim="CTX_REASON" type="button">CMS (cited)</button> <span data-statement="CTX_REASON"></span></p>
+    </div>
+  </div>
+</section>
+
+<section id="prevail" aria-labelledby="pv-h">
+  <p class="kicker f">Finding</p>
+  <h2 id="pv-h">Defaults don't explain the provider win rate</h2>
+  <p class="sub">A default decision means one side didn't submit an offer or pay its fees, so the other side wins automatically. Take defaults out, and the provider side still wins about as often.</p>
+  <div class="grid2">
+    <div class="card">
+      <p class="chart-title">Provider side's share of determinations, by service type</p>
+      <p class="chart-sub">Darker: won in a contested decision. Lighter: won by default. Follows the period and state filters (the outcome filter doesn't apply to a win rate).</p>
+      <div class="lgd"><span><i style="background:var(--c-accent)"></i>Contested win</span><span><i style="background:#A5B4FC"></i>Default win</span></div>
+      <div id="pv-chart"></div>
+      <div class="chart-foot"><span id="pv-note"></span><button class="linkbtn" data-claim="D02" type="button">Where this comes from</button></div>
+    </div>
+    <div class="card">
+      <p class="chart-title" data-statement="D02"></p>
+      <div id="pv-def"></div>
+      <p class="sub" data-statement="D01"></p>
+      <div class="so"><b class="k">SO WHAT</b><span data-statement="REC2"></span> <button class="chip recommendation" data-claim="REC2" type="button">REC2</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="offers" aria-labelledby="of-h">
+  <p class="kicker f">Finding</p>
+  <h2 id="of-h">Winning offers are a multiple of the QPA, and the multiple depends on the service</h2>
+  <p class="sub">The QPA (qualifying payment amount) is roughly the plan's median in-network rate for the service. CMS reports each winning offer as a percentage of it. Ratios, not dollars: dollar amounts can't be linked to a dispute in the public file.</p>
+  <div class="grid2">
+    <div class="card">
+      <p class="chart-title" id="of-title"></p>
+      <p class="chart-sub">Line items by winning offer as a share of the QPA. Follows every filter.</p>
+      <div id="of-hist"></div>
+      <div class="chart-foot"><span id="of-note"></span><button class="linkbtn" data-claim="Q01" type="button">Where this comes from</button></div>
+    </div>
+    <div class="card">
+      <p class="chart-title" data-statement="Q04"></p>
+      <p class="chart-sub">Median winning offer, × QPA, with the middle half of line items (25th to 75th percentile). Follows period, state and outcome.</p>
+      <div id="of-cat"></div>
+      <div class="chart-foot"><span data-statement="Q02"></span><button class="linkbtn" data-claim="Q04" type="button">Where this comes from</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="time" aria-labelledby="tm-h">
+  <p class="kicker f">Finding</p>
+  <h2 id="tm-h">Most decisions now come within 30 business days</h2>
+  <p class="sub" data-statement="T02"></p>
+  <div class="grid2">
+    <div class="card">
+      <p class="chart-title" id="tm-title"></p>
+      <p class="chart-sub">Determinations by business days from initiation to decision. Follows every filter.</p>
+      <div id="tm-hist"></div>
+      <div class="chart-foot"><span id="tm-note"></span><button class="linkbtn" data-claim="T01" type="button">Where this comes from</button></div>
+    </div>
+    <div class="card">
+      <p class="chart-title">Median business days, by service type</p>
+      <p class="chart-sub">Follows period, state and outcome.</p>
+      <div id="tm-cat"></div>
+      <div class="chart-foot"><span data-statement="U01"></span><button class="linkbtn" data-claim="T02" type="button">Where this comes from</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="size" aria-labelledby="sz-h">
+  <p class="kicker f">Finding</p>
+  <h2 id="sz-h">Small practices don't win less often</h2>
+  <p class="sub" data-statement="P01"></p>
+  <div class="grid2">
+    <div class="card">
+      <p class="chart-title" data-statement="P02"></p>
+      <p class="chart-sub">Contested determinations (no default), by self-reported practice or facility size, with 95% intervals</p>
+      <div id="sz-chart"></div>
+      <div class="chart-foot"><span>An association, not an effect of size</span><button class="linkbtn" data-claim="P02" type="button">Where this comes from</button></div>
+    </div>
+    <div class="card">
+      <p class="chart-title">Read this carefully</p>
+      <div class="callout warn"><span id="sz-cav"></span></div>
+      <p class="sub" style="margin-top:12px"><button class="chip fact" data-claim="P03" type="button">P03</button> <span data-statement="P03"></span></p>
+    </div>
+  </div>
+</section>
+
+<section id="tool" aria-labelledby="tl-h">
+  <p class="kicker">For a practice</p>
+  <h2 id="tl-h">Check a dispute type</h2>
+  <p class="sub">Pick a service type, a state and a practice size to see what happened in matching public determinations from July to December 2025. These are past outcomes and their sample sizes, not a prediction for your dispute.</p>
+  <div class="tool">
+    <div class="card">
+      <label class="f">Service type<select id="t-cat"></select></label>
+      <label class="f">State where the service was provided<select id="t-state"></select></label>
+      <label class="f">Your practice size<select id="t-size"></select></label>
+      <button class="btn primary" id="t-go" type="button">Show outcomes</button>
+      <p class="chart-sub" style="margin-top:var(--sp-3)" id="t-help"></p>
+    </div>
+    <div class="card" aria-live="polite">
+      <p class="tq" id="t-q">Choose a dispute type and press <em>Show outcomes</em>.</p>
+      <div class="tres" id="t-res"></div>
+      <p class="tcmp" id="t-cmp"></p>
+      <p class="chart-foot" style="justify-content:flex-start">Planning information from CMS's public file, not a prediction and not legal or billing advice. Eligibility isn't covered: disputes ruled ineligible are not in this file.</p>
+    </div>
+  </div>
+</section>
+
+<section id="recommendations" aria-labelledby="rec-h">
+  <p class="kicker">For a practice</p>
+  <h2 id="rec-h">What an independent practice should check before starting a dispute</h2>
+  <p class="sub">Each step is tied to the numbers that support it. Planning suggestions, not legal or billing advice.</p>
+  <div class="recs" id="recs"></div>
+</section>
+
+<section id="hypotheses" aria-labelledby="hy-h">
+  <p class="kicker">Evidence</p>
+  <h2 id="hy-h">Analysis plan and results</h2>
+  <p class="sub">Six hypotheses and their decision rules, written down at the start of the deep-dive, after confirming the headline count rebuilt. Labels: <span class="chip fact">fact</span> <span class="chip interpretation">interpretation</span> <span class="chip recommendation">recommendation</span></p>
+  <div class="hyp" id="hyp"></div>
+</section>
+
+<section id="context" aria-labelledby="cx-h">
+  <p class="kicker">Evidence</p>
+  <h2 id="cx-h">What CMS's own report says (cited, not computed here)</h2>
+  <p class="sub" id="cx-sub"></p>
+  <div class="ctx" id="ctx"></div>
+</section>
+
+<section id="method" aria-labelledby="me-h">
+  <p class="kicker">Evidence</p>
+  <h2 id="me-h">Methodology and limitations</h2>
+  <div class="grid2">
+    <div class="card" id="method-body"></div>
+    <div class="unknown" id="unknowns"><h3 style="margin:0">What we don't know</h3><ul id="unknown-list"></ul></div>
+  </div>
+</section>
+<section class="cta" aria-labelledby="cta-h">
+  <div>
+    <h2 id="cta-h">Run a practice or a billing team? Tell me what I missed.</h2>
+    <p>This is an independent portfolio project built on public CMS data. If your experience with IDR differs from what the file shows, I'd like to hear it.</p>
+  </div>
+  <div>
+    <a class="btn primary" id="cta-btn" href="#">Connect with me on LinkedIn</a>
+    <p class="note" id="cta-note"></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p id="foot"></p>
+</footer>
+</div>
+</div>
+
+<div class="drawer-back" id="drawer-back" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" aria-hidden="true">
+  <header>
+    <div><p class="eyebrow" style="color:var(--c-accent)">Where this comes from</p><h2 id="dr-title"></h2></div>
+    <button class="closebtn" id="dr-close" type="button" aria-label="Close panel">×</button>
+  </header>
+  <div class="body" id="dr-body"></div>
+</aside>
+
+<script id="ledger" type="application/json">/*__LEDGER__*/</script>
+<script id="dashdata" type="application/json">/*__DATA__*/</script>
+<script id="codemap" type="application/json">/*__CODE__*/</script>
+<script id="config" type="application/json">/*__CONFIG__*/</script>
+<script>
+(function () {
+"use strict";
+const LEDGER = JSON.parse(document.getElementById("ledger").textContent);
+const D = JSON.parse(document.getElementById("dashdata").textContent);
+const CODE = JSON.parse(document.getElementById("codemap").textContent);
+const CFG = JSON.parse(document.getElementById("config").textContent);
+const C = LEDGER.claims, META = LEDGER.meta;
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)");
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n).toLocaleString("en-US");
+const pc = (k, n) => n ? Math.round(100 * k / n) + "%" : "n/a";
+const xq = v => (v / 100).toFixed(1) + "×";
+const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"});
+const SVGNS = "http://www.w3.org/2000/svg";
+const INK = css("--c-ink"), MUTED = css("--c-ink-muted"), GRID = css("--c-border"), ACC = css("--c-accent"), NEU = css("--c-neutral-series"), LIGHT = "#A5B4FC";
+
+// ------------------------------------------------------------------ static text from the ledger
+document.querySelectorAll("[data-meta=as_of_pretty]").forEach(el => el.textContent = fmtDate(META.as_of));
+document.querySelectorAll("[data-meta]:not([data-meta=as_of_pretty])").forEach(el => el.textContent = META[el.dataset.meta]);
+document.querySelectorAll("[data-statement]").forEach(el => { const c = C[el.dataset.statement]; el.textContent = c.label === "recommendation" ? c.statement + " " + c.extra.why : c.statement; });
+$("#question").textContent = `Providers win ${C.F03.display} of federal IDR decisions. What's inside that number, and what should a practice check before filing?`;
+$("#summary").innerHTML = `Rebuilt from CMS's public files for July–December 2025: the provider side prevailed in <b>${esc(C.F03.display)}</b> of ${esc(C.F02.display)} payment determinations, matching CMS. But that share leaves out the <b>${esc(C.E02.display)}</b> of closed disputes ruled ineligible, default decisions barely move it, winning offers run at a median of <b>${esc(C.Q01.display)}</b> the QPA with a wide spread by service, and most decisions now come within 30 business days.`;
+$("#lin-sub").textContent = `CMS's line-item public use file, joined to CMS's own service-type table (supplemental Table 14) on the service code, then rolled up from line items to payment determinations. The rows below are one real dispute (${D.lineage.dispute}).`;
+$("#cx-sub").textContent = `From CMS's "Supplemental Background on the Federal IDR PUF, July 1 – December 31, 2025", released ${fmtDate(META.as_of)}. Each figure is matched against the PDF's text on every build.`;
+$("#sz-cav").textContent = C.P02.caveats[0] + " " + C.P01.caveats.join(" ");
+
+// ------------------------------------------------------------------ overview: KPIs, key findings, roll-up, checks
+const KPIS = [
+  {id: "F03", label: "of payment determinations went to the provider side", to: C.F03.value, dec: 0, suf: "%"},
+  {id: "E02", label: "of closed disputes were ruled ineligible", to: C.E02.value, dec: 0, suf: "%"},
+  {id: "Q01", label: "the QPA: the median winning offer, as a multiple of it", to: C.Q01.value / 100, dec: 1, suf: "×"},
+  {id: "T01", label: "decided within 30 business days", to: C.T01.value, dec: 0, suf: "%"}
+];
+$("#kpis").innerHTML = KPIS.map(k => { const c = C[k.id];
+  const ci = c.ci ? `95% CI ${c.ci[0]}–${c.ci[1]}${c.unit === "%" ? "%" : ""}` : (k.id === "E02" ? `of ${fmt(c.extra.closed)} closed disputes (CMS tables)` : c.rows ? `from ${fmt(c.rows)} ${k.id === "Q01" ? "line items" : "determinations"}` : "");
+  return `<button class="kpi" type="button" data-claim="${k.id}"><div class="v" data-countup="${k.to}" data-dec="${k.dec}" data-suf="${k.suf}">${esc(c.display)}</div>
+    <div class="l">${esc(k.label)}</div><div class="ci">${esc(ci)}</div><div class="src">${k.id} · where this comes from</div></button>`; }).join("");
+function countUp() {
+  if (RM.matches) return;
+  document.querySelectorAll("[data-countup]").forEach(el => {
+    const target = parseFloat(el.dataset.countup), dec = +el.dataset.dec, suf = el.dataset.suf, final = el.textContent;
+    const dur = 1200, t0 = performance.now();
+    const step = now => { const p = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dec) + suf;
+      if (p < 1 && !el.dataset.done) requestAnimationFrame(step); else el.textContent = final; };
+    requestAnimationFrame(step);
+    setTimeout(() => { el.dataset.done = "1"; el.textContent = final; }, dur + 150);   // the ledger value always lands
+  });
+}
+$("#kf").innerHTML = [["Rebuilt", "F03", "F05"], ["Eligibility", "E02", "E03"], ["Defaults", "D02"], ["Offers", "Q04"], ["Time", "T02"], ["Practice size", "P02"]]
+  .map(([t, ...ids]) => `<li><span class="kt">${esc(t)}</span><span><span class="chip ${esc(C[ids[0]].label)}">${esc(C[ids[0]].label)}</span> ${ids.map(id => `${esc(C[id].statement)}<button class="linkbtn" type="button" data-claim="${id}">Source</button>`).join(" ")}</span></li>`).join("");
+const ROLL = [["F01", "dispute line items in the PUF"], ["F02", "payment determinations (disputes)"], ["F03", "went to the provider side"]];
+$("#flow").innerHTML = ROLL.map(([id, l]) => `<button type="button" data-claim="${id}"><b>${esc(C[id].display)}</b><span>${l}</span></button>`).join("<i aria-hidden=\"true\">→</i>");
+(() => { const R = D.recompute || {}, ok = Object.keys(R).filter(k => R[k]), bad = Object.keys(R).filter(k => !R[k]);
+  $("#checks").innerHTML = [
+    `<li><span>Recomputed from the raw CMS files by a separate script${bad.length ? "" : ", and every figure matches"}<span class="ids">${ok.map(k => `<button class="chip" type="button" data-claim="${k}">${k}</button>`).join("")}</span></span></li>`,
+    `<li><span>Checked against CMS's own tables: ${esc(C.F05.statement)}</span></li>`,
+    `<li><span>Source files fingerprinted (SHA-256) and dated; provider, plan and IDR entity names are never read from the files</span></li>`
+  ].join(""); })();
+
+// ------------------------------------------------------------------ filters (cube lookups; headline numbers never filter)
+const F = {q: $("#f-q"), cat: $("#f-cat"), state: $("#f-state"), oc: $("#f-oc")};
+F.cat.innerHTML += D.cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+F.state.innerHTML += D.states.map(s => `<option value="${s}">${s}</option>`).join("");
+const cell = (q, cat, st, oc) => D.cube[`${q}|${cat}|${st}|${oc}`] || {n: 0};
+const cur = (o = {}) => cell(o.q || F.q.value, o.cat || F.cat.value, o.state || F.state.value, o.oc || F.oc.value);
+const isDefault = () => Object.values(F).every(s => s.value === "*");
+function resetFilters() { Object.values(F).forEach(s => s.value = "*"); }
+Object.values(F).forEach(el => el.addEventListener("change", renderAll));
+$("#f-reset").addEventListener("click", () => { resetFilters(); renderAll(); });
+
+// ------------------------------------------------------------------ svg helpers and bar chart (from episode 1)
+function svg(w, h, label) { const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`); s.setAttribute("width", "100%"); s.setAttribute("role", "img"); s.setAttribute("aria-label", label); s.style.display = "block"; s.style.overflow = "visible"; return s; }
+function el(tag, attrs, parent, text) { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; }
+const ptip = Object.assign(document.createElement("div"), {id: "ptip", role: "tooltip"}); document.body.appendChild(ptip);
+document.addEventListener("mousemove", e => { const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { ptip.style.opacity = 0; return; } ptip.innerHTML = t.getAttribute("data-tip"); ptip.style.opacity = 1;
+  ptip.style.left = Math.min(innerWidth - 300, e.clientX + 14) + "px"; ptip.style.top = (e.clientY + 14) + "px"; });
+document.addEventListener("mouseout", e => { if (!e.relatedTarget) ptip.style.opacity = 0; });
+function hbars(box, rows, o = {}) {
+  if (!rows.length) { box.innerHTML = `<p class="empty">${o.empty || "No determinations match these filters."}</p>`; return; }
+  const W = Math.max(300, Math.round(box.clientWidth || 520)), narrow = W < 380, rh = o.rh || 34, m = {l: narrow ? Math.min(o.l || 170, 128) : (o.l || 170), r: 70, t: 6, b: o.axis ? 22 : 4}, H = m.t + rows.length * rh + m.b;
+  const max = o.max || Math.max(...rows.map(r => r.ci ? r.ci[1] : r.segs.reduce((a, s) => a + s.v, 0))) * 1.05;
+  const s = svg(W, H, o.label || "Bar chart"); s.classList.add("hb"); const x = v => m.l + Math.max(0, v - (o.min || 0)) / (max - (o.min || 0)) * (W - m.l - m.r);
+  if (o.ref != null) { el("line", {x1: x(o.ref), x2: x(o.ref), y1: m.t, y2: H - m.b, stroke: MUTED, "stroke-dasharray": "4 4"}, s); el("text", {x: x(o.ref) + 4, y: H - 2, "font-size": 10, fill: MUTED}, s, o.refLabel || ""); }
+  const cut = t => narrow && t.length > 17 ? t.slice(0, 16) + "…" : t;
+  rows.forEach((r, i) => { const y = m.t + i * rh, bh = Math.min(18, rh - 12); let cx = x(o.min || 0);
+    el("text", {x: m.l - 8, y: y + bh / 2 + 4 + (r.sub ? -5 : 0), "text-anchor": "end", "font-size": 12, fill: INK, "font-weight": r.hi ? 700 : 400}, s, cut(r.label));
+    if (r.sub) el("text", {x: m.l - 8, y: y + bh / 2 + 15, "text-anchor": "end", "font-size": 10, fill: MUTED}, s, r.sub);
+    let acc = 0; r.segs.forEach(sg => { const w = Math.max(0, x(acc + sg.v) - x(acc)); acc += sg.v; if (w > 0) { const rc = el("rect", {x: cx, y, width: Math.max(0, w - (r.segs.length > 1 ? 1 : 0)), height: bh, rx: 4, fill: sg.c}, s); rc.setAttribute("data-tip", r.tip || ""); } cx += w; });
+    if (r.ci) { const yy = y + bh / 2; el("line", {x1: x(r.ci[0]), x2: x(r.ci[1]), y1: yy, y2: yy, stroke: INK, "stroke-width": 1.5}, s); r.ci.forEach(c => el("line", {x1: x(c), x2: x(c), y1: yy - 5, y2: yy + 5, stroke: INK, "stroke-width": 1.5}, s)); }
+    el("text", {x: Math.max(cx, r.ci ? x(r.ci[1]) : 0) + 6, y: y + bh / 2 + 4, "font-size": 12, "font-weight": 700, fill: INK}, s, r.val || "");
+  });
+  box.innerHTML = ""; box.appendChild(s);
+}
+function vhist(box, counts, labels, o = {}) {
+  const tot = counts.reduce((a, b) => a + b, 0);
+  if (!tot) { box.innerHTML = `<p class="empty">No determinations match these filters.</p>`; return; }
+  const W = Math.max(300, Math.round(box.clientWidth || 520)), H = 230, m = {l: 8, r: 8, t: 22, b: 40}, n = counts.length, bw = (W - m.l - m.r) / n;
+  const vmax = Math.max(...counts) / tot;
+  const s = svg(W, H, o.label + ": " + counts.map((c, i) => `${labels[i]} ${Math.round(100 * c / tot)}%`).join("; ")); s.classList.add("vh");
+  counts.forEach((c, i) => { const v = c / tot, h = v / vmax * (H - m.t - m.b), xx = m.l + i * bw;
+    const r = el("rect", {x: xx + 3, y: H - m.b - h, width: bw - 6, height: h, rx: 4, fill: o.hi && o.hi(i) ? ACC : NEU}, s); r.setAttribute("data-tip", `${esc(labels[i])}: ${fmt(c)} (${Math.round(100 * v)}%)`);
+    if (!RM.matches) { r.style.transformBox = "fill-box"; r.style.transformOrigin = "50% 100%"; r.animate([{transform: "scaleY(0)"}, {transform: "scaleY(1)"}], {duration: 520, easing: "cubic-bezier(.2,.7,.2,1)", fill: "both"}); }
+    el("text", {x: xx + bw / 2, y: H - m.b - h - 6, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: INK}, s, Math.round(100 * v) + "%");
+    el("text", {x: xx + bw / 2, y: H - m.b + 15, "text-anchor": "middle", "font-size": 10.5, fill: MUTED}, s, labels[i]); });
+  if (o.foot) el("text", {x: W / 2, y: H - 4, "text-anchor": "middle", "font-size": 11, fill: MUTED}, s, o.foot);
+  box.innerHTML = ""; box.appendChild(s);
+}
+
+// ------------------------------------------------------------------ finding 1: eligibility (CMS tables; not filterable)
+const ELC = [["pd_prov", "Decided: provider side", ACC], ["pd_plan", "Decided: plan", "#818CF8"], ["pd_split", "Split", "#C7D2FE"], ["ineligible", "Ruled ineligible", css("--c-status-active")], ["other", "Withdrawn, settled or admin.", NEU]];
+$("#el-lgd").innerHTML = ELC.map(([, l, c]) => `<span><i style="background:${c}"></i>${l}</span>`).join("");
+function drawElig() {
+  $("#el-chart").innerHTML = C.E02.extra.by_quarter.map(r => `<div class="row"><b>${esc(r.q.replace("2025 ", ""))}</b><div><div class="seg" role="img" aria-label="${esc(r.q)}: ${ELC.map(([k, l]) => `${l} ${pc(r[k], r.closed)}`).join(", ")}">${
+    ELC.map(([k, l, c]) => `<span style="width:${(100 * r[k] / r.closed).toFixed(2)}%;background:${c}" data-tip="<b>${esc(l)}</b><br>${fmt(r[k])} of ${fmt(r.closed)} closed (${pc(r[k], r.closed)})"></span>`).join("")}</div>
+    <div class="chart-sub" style="margin:4px 0 0">${fmt(r.closed)} closed · provider side ${pc(r.pd_prov, r.closed)} · ineligible ${pc(r.ineligible, r.closed)}</div></div></div>`).join("");
+  $("#el-kpis").innerHTML = [["E01", "of initiated disputes had their eligibility challenged by the plan"], ["E02", "of closed disputes were ruled ineligible"], ["E03", "of all closed disputes ended in a provider win"]]
+    .map(([id, l]) => `<button type="button" data-claim="${id}"><b>${esc(C[id].display)}</b><span>${l}</span></button>`).join("");
+}
+
+// ------------------------------------------------------------------ finding 2: who prevails
+function drawPrevail() {
+  const q = F.q.value, st = F.state.value;
+  const rows = D.cats.map(c => ({c, x: cell(q, c, st, "*")})).filter(r => r.x.n >= META.min_cell).sort((a, b) => b.x.p / b.x.n - a.x.p / a.x.n);
+  hbars($("#pv-chart"), rows.map(r => ({label: r.c, sub: `${fmt(r.x.n)} determinations`, hi: r.c === F.cat.value,
+    segs: [{v: 100 * (r.x.p - r.x.dp) / r.x.n, c: ACC}, {v: 100 * r.x.dp / r.x.n, c: LIGHT}], val: pc(r.x.p, r.x.n),
+    tip: `<b>${esc(r.c)}</b><br>${fmt(r.x.p)} of ${fmt(r.x.n)} to the provider side<br>${fmt(r.x.dp)} of those by default`})), {rh: 38, l: 190, max: 100});
+  const all = cell(q, "*", st, "*");
+  $("#pv-note").textContent = isDefault() ? `All determinations: ${C.F03.display} to the provider side` : `This view: ${pc(all.p, all.n)} of ${fmt(all.n)} to the provider side`;
+  hbars($("#pv-def"), [{label: "Contested", sub: fmt(C.D02.extra.contested_n), hi: true, segs: [{v: C.D02.value, c: ACC}], ci: C.D02.ci, val: C.D02.value.toFixed(1) + "%"},
+    {label: "Default", sub: fmt(C.D02.extra.default_n), segs: [{v: C.D02.extra.default_pct, c: LIGHT}], val: C.D02.extra.default_pct.toFixed(1) + "%"},
+    {label: "All", sub: fmt(C.F02.value), segs: [{v: C.F03.value, c: NEU}], val: C.F03.value.toFixed(1) + "%"}], {rh: 46, l: 90, min: 50, max: 100, label: "Provider-side win rate: contested, default, all"});
+}
+
+// ------------------------------------------------------------------ finding 3: offers vs QPA
+const QL = D.qpa_bins.map((b, i) => i === D.qpa_bins.length - 1 ? `${b / 100}×+` : `${b / 100}–${D.qpa_bins[i + 1] / 100}×`);
+function drawOffers() {
+  const x = cur();
+  $("#of-title").textContent = x.li ? `Median winning offer: ${xq(x.qm)} the QPA${isDefault() ? "" : " in this view"}` : "No line items with a reported QPA ratio in this view";
+  vhist($("#of-hist"), x.qh || [], QL, {label: "Winning offer as a multiple of the QPA", hi: i => D.qpa_bins[i] >= 100, foot: "Winning offer ÷ QPA"});
+  $("#of-note").textContent = x.li ? `${fmt(x.li)} line items · middle half ${xq(x.q1)} to ${xq(x.q3)}` : "";
+  const rows = D.cats.filter(c => c !== "All other services").map(c => ({c, x: cell(F.q.value, c, F.state.value, F.oc.value)})).filter(r => r.x.li >= META.min_cell).sort((a, b) => a.x.qm - b.x.qm);
+  const mx = Math.max(...rows.map(r => r.x.q3 / 100), 4);
+  hbars($("#of-cat"), rows.map(r => ({label: r.c, hi: r.c === F.cat.value, segs: [{v: Math.log2(r.x.qm / 100) + 1, c: r.c === F.cat.value || F.cat.value === "*" ? ACC : NEU}],
+    ci: [Math.log2(Math.max(.5, r.x.q1 / 100)) + 1, Math.log2(r.x.q3 / 100) + 1], val: xq(r.x.qm), tip: `<b>${esc(r.c)}</b><br>median ${xq(r.x.qm)} · middle half ${xq(r.x.q1)}–${xq(r.x.q3)}<br>${fmt(r.x.li)} line items`})),
+    {rh: 30, l: 190, max: Math.log2(mx) + 1.2, ref: 1, refLabel: "= QPA", label: "Median winning offer by service type (log scale)"});
+}
+
+// ------------------------------------------------------------------ finding 4: time to decision
+const DL = D.day_bins.map((b, i) => i === D.day_bins.length - 1 ? `${b}+` : `${b + (i ? 1 : 0)}–${D.day_bins[i + 1]}`);
+function drawTime() {
+  const x = cur();
+  $("#tm-title").textContent = x.n ? `${pc(x.w30, x.n)} within 30 business days · median ${x.dm}${isDefault() ? "" : " in this view"}` : "No determinations in this view";
+  vhist($("#tm-hist"), x.dh || [], DL, {label: "Business days to a determination", hi: i => D.day_bins[i] < 30, foot: "Business days from initiation to determination"});
+  $("#tm-note").textContent = x.n ? `${fmt(x.n)} determinations · accent = within 30 business days` : "";
+  const rows = D.cats.map(c => ({c, x: cell(F.q.value, c, F.state.value, F.oc.value)})).filter(r => r.x.n >= META.min_cell).sort((a, b) => a.x.dm - b.x.dm);
+  hbars($("#tm-cat"), rows.map(r => ({label: r.c, hi: r.c === F.cat.value, segs: [{v: r.x.dm, c: r.c === F.cat.value || F.cat.value === "*" ? ACC : NEU}], val: `${r.x.dm} days`,
+    tip: `<b>${esc(r.c)}</b><br>median ${r.x.dm} business days · ${pc(r.x.w30, r.x.n)} within 30`})), {rh: 30, l: 190, ref: 30, refLabel: "30 days", max: Math.max(34, ...rows.map(r => r.x.dm * 1.1))});
+}
+
+// ------------------------------------------------------------------ finding 5: practice size (static, ledger)
+function drawSize() {
+  const b = C.P02.extra.by_size;
+  hbars($("#sz-chart"), b.map(r => ({label: r.size.replace(" Employees", " employees"), sub: `${fmt(r.n)} contested`, hi: r.size.startsWith("Fewer"), segs: [{v: r.prov_pct, c: r.size.startsWith("Fewer") ? ACC : NEU}], ci: r.ci, val: r.prov_pct.toFixed(1) + "%"})),
+    {rh: 42, l: 160, min: 70, max: 100, label: "Contested win rate by practice size"});
+}
+
+// ------------------------------------------------------------------ the tool: check a dispute type
+(function tool() {
+  const T = {cat: $("#t-cat"), state: $("#t-state"), size: $("#t-size")};
+  T.cat.innerHTML = `<option value="*">All service types</option>` + D.cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  T.state.innerHTML = `<option value="*">All states</option>` + D.states.map(s => `<option value="${s}">${s}</option>`).join("");
+  T.size.innerHTML = `<option value="*">Any size</option>` + D.sizes.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  $("#t-help").textContent = `Service types follow CMS's own CPT ranges. Cells with fewer than ${META.min_cell} determinations show only the count. Size is self-reported on the offer form.`;
+  const get = (c, s, z) => D.tool[`${c}|${s}|${z}`] || {n: 0};
+  function run() {
+    const c = T.cat.value, s = T.state.value, z = T.size.value, x = get(c, s, z);
+    const desc = [c === "*" ? "any service type" : c.toLowerCase(), s === "*" ? "any state" : s, z === "*" ? "any practice size" : z.toLowerCase().replace("employees", "employees")];
+    $("#t-q").innerHTML = `${fmt(x.n)} public determinations matched: <em>${esc(desc.join(" · "))}</em>`;
+    if (x.n < META.min_cell) { $("#t-res").innerHTML = `<div style="grid-column:1/-1"><b>Too few</b><span>Fewer than ${META.min_cell} determinations match, so no outcomes are shown. Widen the state or size.</span></div>`; $("#t-cmp").textContent = ""; return; }
+    const cells = [
+      [`${(100 * x.p / x.n).toFixed(0)}%`, "went to the provider side", `95% CI ${x.ci[0]}–${x.ci[1]}% · n = ${fmt(x.n)}`],
+      [x.cp == null ? "n/a" : `${x.cp.toFixed(0)}%`, "provider side, contested decisions only", `n = ${fmt(x.cn)} · ${x.df.toFixed(0)}% were defaults`],
+      [x.qp == null ? "n/a" : xq(x.qp), "median winning offer when the provider side won", `${fmt(x.qpn)} line items`],
+      [x.qh == null ? "n/a" : xq(x.qh), "median winning offer when the plan won", `${fmt(x.qhn)} line items`],
+      [`${x.dm}`, "median business days to a decision", `${x.w30.toFixed(0)}% within 30`],
+      [C.E02.display, "of all closed disputes were ruled ineligible (national, all types)", "not available by type"]];
+    $("#t-res").innerHTML = cells.map(([b, l, sm]) => `<div><b>${esc(b)}</b><span>${esc(l)}</span><small>${esc(sm)}</small></div>`).join("");
+    const base = get(c, "*", "*");
+    $("#t-cmp").textContent = (s !== "*" || z !== "*") && base.n >= META.min_cell ? `For comparison, ${c === "*" ? "all service types" : c.toLowerCase()} nationally: ${(100 * base.p / base.n).toFixed(0)}% to the provider side (n = ${fmt(base.n)}), median winning offer ${base.qp == null ? "n/a" : xq(base.qp)} when the provider side won.` : "";
+  }
+  $("#t-go").addEventListener("click", run);
+  Object.values(T).forEach(s => s.addEventListener("change", run));
+  window.__TOOL__ = run;
+})();
+
+// ------------------------------------------------------------------ hypotheses, recs, context, method
+const VCLASS = {supported: "v-supported", "not supported": "v-not", unknown: "v-unknown"};
+const TITLES = {H1: "CMS's headline can be rebuilt from the public file", H2: "The headline overstates how often a filed dispute ends in a provider win",
+  H3: "Default decisions drive the provider win rate", H4: "Winning offers sit well above the QPA, by a margin that varies by service",
+  H5: "Most determinations arrive within 30 business days", H6: "Small practices prevail less often"};
+$("#hyp").innerHTML = ["H1", "H2", "H3", "H4", "H5", "H6"].map(h => { const v = C[h + "_V"];
+  return `<div class="card"><span class="chip hypothesis">${h}</span><h3 style="margin-top:8px">${esc(TITLES[h])}</h3><div class="verdict ${VCLASS[v.value] || ""}">${esc(v.display)}</div><p class="sub">${esc((t => t.charAt(0).toUpperCase() + t.slice(1))(v.statement.replace(/^[^:]+: /, "")))}</p>
+  <p class="sub" style="font-size:12px">Rule: ${esc(v.definition.split("Rule: ")[1] || "")}</p><div class="tags">${[h + "_V", ...v.supports].map(id => `<button class="chip ${C[id].label}" type="button" data-claim="${id}">${id}</button>`).join(" ")}</div></div>`; }).join("");
+$("#recs").innerHTML = ["REC1", "REC2", "REC3", "REC4", "REC5"].map(id => { const r = C[id]; return `<div class="card rec"><div class="num">${r.value}</div><div>
+  <p><b>${esc(r.statement)}</b></p><p class="sub">${esc(r.extra.why)}</p>
+  <div class="tags"><span class="chip">Effort: ${r.extra.effort}</span><span class="chip">Impact: ${r.extra.impact}</span><span class="sub" style="margin:0">Supported by</span>
+  ${r.supports.map(s => `<button class="chip ${C[s].label}" type="button" data-claim="${s}">${s}</button>`).join(" ")}
+  <button class="chip recommendation" type="button" data-claim="${id}">${id}</button></div></div></div>`; }).join("");
+$("#ctx").innerHTML = ["CTX_85", "CTX_ELIG", "CTX_REASON", "CTX_BENCH", "CTX_CONC", "CTX_RULE"].map(id => { const c = C[id];
+  return `<button class="card" type="button" data-claim="${id}" style="text-align:left;font:inherit;cursor:pointer"><div class="big">${esc(c.display)}</div><div style="font-size:14px">${esc(c.statement)}</div><small>Cited · click for the source</small></button>`; }).join("");
+$("#method-body").innerHTML = `<h3 style="margin-top:0">Method</h3>
+<ul>
+<li><b>Data:</b> CMS Federal IDR public use files for 2025 Q3 and Q4 (${esc(C.F01.display)} line items → ${esc(C.F02.display)} determinations) and CMS's supplemental tables for the same quarters. Public files, released ${fmtDate(META.as_of)}; hashes are in each drawer.</li>
+<li><b>Unit of analysis:</b> ${esc(META.unit_of_analysis)}</li>
+<li><b>Service types:</b> each line item's service code is matched to CMS's own CPT ranges in supplemental Table 14 (${META.qa.mapped_share_pct}% of line items match; air ambulance comes from its own file). A dispute counts once in each service type it contains, as in CMS's table. Types with fewer than ${fmt(META.min_cat)} determinations are grouped as "All other services".</li>
+<li><b>Privacy:</b> provider, facility, group, NPI, plan, email-domain and IDR entity columns are never read. Only aggregates are published; the tool hides cells under ${META.min_cell} determinations.</li>
+<li><b>Uncertainty:</b> Wilson intervals for shares. With over a million determinations, sampling error is tiny; the bigger uncertainties are self-reported fields (QPA, practice size).</li>
+<li><b>Verification:</b> a separate script recomputes the headline numbers from the raw zips with different code; the medians by service type are checked against CMS's Table 14 (${C.Q04.extra.check_vs_cms.filter(r => Math.abs(r.cms_q4 - r.ours_q4) <= 0.5).length} of ${C.Q04.extra.check_vs_cms.length} match exactly for Q4).</li>
+</ul>
+<h3>Limitations</h3>
+<ul>
+<li>${esc(C.Q01.caveats[0])}</li>
+<li>${esc(C.Q03.caveats[0])}</li>
+<li>${esc(C.F05.caveats[0])}</li>
+<li>${esc(META.qa.multi_state_disputes.toLocaleString("en-US"))} batched disputes span more than one state; they are filed under the state of their first line item.</li>
+<li>Associations, not causes. Nothing here says why a dispute was won or lost.</li>
+</ul>`;
+$("#unknown-list").innerHTML = ["U01", "U02", "U03"].map(id => `<li>${esc(C[id].statement.replace(/^Unknown: /, ""))}</li>`).join("") + `<li>${esc(C.Q03.caveats[0])}</li>`;
+const placeholder = /^\[/.test(CFG.linkedin_profile_url);
+$("#cta-btn").href = placeholder ? "#cta-h" : CFG.linkedin_profile_url;
+if (!placeholder) { $("#cta-btn").target = "_blank"; $("#cta-btn").rel = "noopener"; }
+$("#cta-note").textContent = placeholder ? "Profile link to be added." : "Opens LinkedIn in a new tab.";
+$("#author").textContent = CFG.author; $("#role").textContent = CFG.role;
+$("#foot").innerHTML = `Independent analysis by ${esc(CFG.author)}. Not affiliated with CMS or any employer. Not legal or billing advice. Source: Centers for Medicare &amp; Medicaid Services, Federal IDR Public Use File and Federal IDR Supplemental Tables, 2025 Q3–Q4, retrieved from cms.gov. Data processed by the author; this is not CMS data as published.` + (CFG.code_url ? ` <a href="${esc(CFG.code_url)}" target="_blank" rel="noopener">Code and methodology on GitHub</a>.` : "");
+
+// ------------------------------------------------------------------ provenance drawer (from episode 1)
+const drawer = $("#drawer"), back = $("#drawer-back"); let lastFocus = null;
+function openDrawer(id) {
+  const c = C[id]; if (!c) return;
+  if (!drawer.classList.contains("open")) lastFocus = document.activeElement;
+  $("#dr-title").textContent = `${c.id} · ${c.display}`;
+  const code = CODE[c.id], src = c.source || {};
+  $("#dr-body").innerHTML = `<p><span class="chip ${c.label}">${c.label}</span> ${c.hypothesis ? `<span class="chip">${esc(c.hypothesis)}</span>` : ""}</p>
+  <p style="font-size:17px;font-weight:600">${esc(c.statement)}</p>${c.extra && c.extra.why ? `<p class="sub">${esc(c.extra.why)}</p>` : ""}
+  <dl>
+   <dt>Value</dt><dd>${esc(c.display)}${c.unit && !String(c.display).includes(c.unit) ? " " + esc(c.unit) : ""}</dd>
+   <dt>95% CI</dt><dd>${c.ci ? `${c.ci[0]} – ${c.ci[1]} ${esc(c.unit)} <br><small>${esc(c.ci_method || "")}</small>` : "None (exact count, cited figure, or not applicable)"}</dd>
+   <dt>Definition</dt><dd>${esc(c.definition)}</dd>
+   <dt>Filter</dt><dd>${esc(c.filter)}</dd>
+   <dt>Rows</dt><dd>${c.rows == null ? "n/a" : fmt(c.rows)}</dd>
+   <dt>Source</dt><dd>${esc(src.file || "")}<br>${/^https?:/.test(src.url || "") ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.url)}</a>` : esc(src.url || "")}${src.note ? `<br><small>${esc(src.note)}</small>` : ""}<br><small>accessed ${esc(src.access_date || "")}</small></dd>
+   <dt>SHA-256</dt><dd><code style="font-size:11px">${esc(src.sha256 || "n/a (cited source)")}</code></dd>
+   <dt>Produced by</dt><dd><code>${esc(c.script)}:${c.line}</code></dd>
+   ${c.supports.length ? `<dt>Supported by</dt><dd>${c.supports.map(s => `<button class="chip ${C[s].label}" type="button" data-claim="${s}">${s}</button>`).join(" ")}</dd>` : ""}
+   <dt>Caveats</dt><dd>${c.caveats.length ? `<ul>${c.caveats.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "None recorded"}</dd>
+  </dl>
+  ${code ? `<p class="sub" style="margin-top:16px">Exact code (${esc(c.script)}, lines ${code.start}–${code.end}; highlighted line ${c.line})</p><pre tabindex="0" aria-label="Code excerpt"><code>${code.lines.map((l, i) => code.start + i === c.line ? `<mark>${esc(l)}</mark>` : esc(l)).join("\n")}</code></pre>` : ""}`;
+  drawer.classList.add("open"); back.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+  document.querySelectorAll("aside.side, header.hero, nav.filters, main, footer").forEach(n => n.setAttribute("inert", ""));
+  $("#dr-close").focus();
+}
+function closeDrawer() {
+  drawer.classList.remove("open"); back.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
+  document.querySelectorAll("[inert]").forEach(n => n.removeAttribute("inert"));
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-claim]"); if (b) { e.preventDefault(); openDrawer(b.dataset.claim); } });
+$("#dr-close").addEventListener("click", closeDrawer); back.addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => {
+  if (!drawer.classList.contains("open")) return;
+  if (e.key === "Escape") { closeDrawer(); return; }
+  if (e.key === "Tab") { const f = [...drawer.querySelectorAll("button, a[href], pre[tabindex]")]; if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
+});
+
+function renderAll() {
+  const x = cur({oc: F.oc.value});
+  $("#count").textContent = isDefault() ? `${fmt(C.F02.value)} determinations (all)` : `${fmt(x.n)} determinations match`;
+  $("#count").title = "Filters change the charts; the headline numbers stay unfiltered.";
+  drawPrevail(); drawOffers(); drawTime();
+}
+drawElig(); drawSize(); renderAll(); countUp();
+let _rz; addEventListener("resize", () => { clearTimeout(_rz); _rz = setTimeout(() => { renderAll(); drawSize(); }, 150); });
+const deep = /^#claim=([A-Za-z0-9_]+)$/.exec(location.hash); if (deep && C[deep[1]]) openDrawer(deep[1]);
+
+// ------------------------------------------------------------------ data lineage: PUF line items + CMS Table 14 -> join on service code -> roll-up
+function drawLineage() {
+  const L = D.lineage; if (!L) return;
+  const k = t => `<span class="k">${esc(t)}</span>`;
+  const tbl = (cols, rows) => `<table><thead><tr>${cols.map(c => `<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const foot = s => `<p class="lin-f">${esc(s.file)} · accessed ${esc(s.access_date)} · <a href="${esc(s.url)}">download</a></p>`;
+  $("#lin-a").innerHTML = `<div class="lin-h"><b>${esc(L.puf.name)}</b><span><button class="linkbtn" data-claim="F01" type="button">${esc(C.F01.display)} line items</button></span></div>`
+    + tbl([["dispute", r => esc(r.dispute)], ["line item", r => esc(r.dli.replace("DLI - ", ""))], ["service code", r => k(r.code)], ["state", r => esc(r.state)], ["outcome", r => esc(r.outcome)]], L.puf.sample) + foot(L.puf);
+  $("#lin-b").innerHTML = `<div class="lin-h"><b>${esc(L.t14.name)}</b><span>CMS's own groupings</span></div>`
+    + tbl([["CPT range", r => k(r.range)], ["service type", r => esc(r.specialty)]], L.t14.sample) + foot(L.t14);
+  const j0 = L.joined.find(r => r.cat === "Emergency department") || L.joined[0];
+  $("#lin-key").innerHTML = `Join key: <b>service code</b> falls in a CPT range · <code>${k(j0.code)}</code> → <b>${esc(j0.cat)}</b>`;
+  $("#lin-j").innerHTML = `<div class="lin-h"><b>Joined: each line item with its service type and the winning offer</b><span>${esc(L.dispute)}</span></div>`
+    + tbl([["line item", r => esc(r.dli.replace("DLI - ", ""))], ["service code", r => k(r.code)], ["service type", r => esc(r.cat)], ["outcome", r => esc(r.outcome)], ["winning offer ÷ QPA", r => esc(r.prev)]], L.joined);
+  $("#lin-roll").innerHTML = ROLL.map(([id, l]) => `<button type="button" data-claim="${id}"><b>${esc(C[id].display)}</b><span>${l}</span></button>`).join("<i>→</i>");
+  arrowsLineage();
+}
+function arrowsLineage() {
+  const box = $("#lin"), svgEl = $("#lin-ar"); if (!box || !svgEl.isConnected) return;
+  const o = box.getBoundingClientRect(), r = id => { const b = $(id).getBoundingClientRect(); return {x: b.left - o.left, y: b.top - o.top, w: b.width, h: b.height}; };
+  const A = r("#lin-a"), B = r("#lin-b"), K = r("#lin-key"), J = r("#lin-j"), R = r("#lin-roll");
+  const curve = (x1, y1, x2, y2) => `M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2 - 7}`;
+  const tip = (x, y) => `M${x - 6},${y - 9} L${x},${y - 2} L${x + 6},${y - 9}`;
+  const paths = [
+    [curve(A.x + A.w / 2, A.y + A.h, K.x + K.w * .35, K.y), tip(K.x + K.w * .35, K.y), 2],
+    [curve(B.x + B.w / 2, B.y + B.h, K.x + K.w * .65, K.y), tip(K.x + K.w * .65, K.y), 2],
+    [curve(K.x + K.w / 2, K.y + K.h, J.x + J.w / 2, J.y), tip(J.x + J.w / 2, J.y), 2],
+    [curve(J.x + J.w / 2, J.y + J.h, R.x + R.w / 2, R.y), tip(R.x + R.w / 2, R.y), 3]];
+  svgEl.innerHTML = paths.map(([d, t, s]) => `<path data-s="${s}" d="${d}"/><path class="head" data-s="${s}" d="${t}"/>`).join("");
+  stepLineage(+box.dataset.step, true);
+}
+function stepLineage(n, instant) {
+  const box = $("#lin"); box.dataset.step = n;
+  document.querySelectorAll("#lin-steps button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.lstep === n)));
+  document.querySelectorAll("#lin-ar path").forEach(p => { const len = p.getTotalLength() + 2;
+    if (instant) p.style.transition = "none";
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = n >= +p.dataset.s ? 0 : len;
+    if (instant) { p.getBoundingClientRect(); p.style.transition = ""; } });
+}
+document.querySelectorAll("#lin-steps button").forEach(b => b.addEventListener("click", () => stepLineage(+b.dataset.lstep)));
+drawLineage(); addEventListener("resize", arrowsLineage); if (document.fonts) document.fonts.ready.then(arrowsLineage);
+
+// ------------------------------------------------------------------ sidebar: highlight the section in view
+(() => { const links = [...document.querySelectorAll("#side-nav a")], crumb = $("#crumb");
+  const secs = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const spy = () => { const y = innerHeight * .3; let curS = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= y) curS = s;
+    links.forEach(a => a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + curS.id)));
+    const on = links.find(a => a.getAttribute("href") === "#" + curS.id); if (on) crumb.textContent = on.textContent; };
+  addEventListener("scroll", spy, {passive: true}); spy(); })();
+
+window.__DASH__ = {countUp, resetFilters, renderAll, stepLineage, cell, openDrawer, closeDrawer};  // used by tests and by the video renderer
+})();
+</script>
+</body>
+</html>

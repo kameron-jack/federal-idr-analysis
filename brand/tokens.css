@@ -1,0 +1,59 @@
+/* GENERATED from brand/tokens.json by analysis/build_tokens.py. Edit the JSON, not this file.
+   One brand and motion system shared by the story, dashboard, video and PDFs. */
+:root {
+  --c-navy: #0F172A;
+  --c-navy-2: #1E293B;
+  --c-ink: #0F172A;
+  --c-ink-muted: #55657D;
+  --c-surface: #FFFFFF;
+  --c-surface-alt: #F6F9FF;
+  --c-border: #E2E8F4;
+  --c-on-navy: #FFFFFF;
+  --c-on-navy-muted: #CBD5E1;
+  --c-accent: #4338CA;
+  --c-accent-bright: #7DD3FC;
+  --c-accent-soft: #EEF2FF;
+  --c-status-active: #B45309;
+  --c-status-resolved: #0F766E;
+  --c-status-discontinued: #64748B;
+  --c-status-danger: #B91C1C;
+  --c-neutral-series: #B8C4D6;
+  --c-focus: #6366F1;
+  --c-sky: #0EA5E9;
+  --c-sky-700: #0369A1;
+  --c-sky-300: #7DD3FC;
+  --c-sky-100: #E0F2FE;
+  --c-indigo: #6366F1;
+  --c-indigo-100: #EEF2FF;
+  --c-violet: #8B5CF6;
+  --c-violet-100: #F5F3FF;
+  --c-violet-800: #5B21B6;
+  --c-mint: #14B8A6;
+  --c-amber: #F59E0B;
+  --c-amber-100: #FEF3C7;
+  --c-amber-800: #92400E;
+  --c-faded: #D5DEEC;
+  --grad: linear-gradient(120deg, #0EA5E9, #6366F1 55%, #8B5CF6);
+  --grad-btn: linear-gradient(120deg, #0369A1, #4338CA);
+
+  --font: Inter, 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+  --fw-regular: 400;
+  --fw-strong: 600;
+  --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 28px; --fs-2xl: 40px; --fs-3xl: 56px;
+  --lh-tight: 1.15; --lh-body: 1.5;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px rgba(67,56,202,.08);
+  --shadow-lift: 0 2px 4px rgba(15,23,42,.05), 0 20px 44px rgba(67,56,202,.16);
+  --shadow-drawer: -12px 0 48px rgba(15,23,42,.18);
+
+  --ease: cubic-bezier(.2,.7,.2,1); --ease-emph: cubic-bezier(.16,1,.3,1); --ease-exit: cubic-bezier(.4,0,1,1);
+  --dur-fast: 150ms; --dur-base: 300ms; --dur-slow: 600ms; --dur-build: 1000ms;
+  --lift: -2px; --press: 0.98;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-build: 0ms; --lift: 0px; --press: 1; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

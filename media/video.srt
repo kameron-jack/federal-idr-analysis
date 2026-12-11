@@ -1,0 +1,59 @@
+1
+00:00:00,200 --> 00:00:03,750
+A provider and a plan disagree on an out-of-network bill. Since 2022, a federal process settles it: IDR.
+
+2
+00:00:03,900 --> 00:00:07,150
+Each side makes an offer. An arbiter picks one. No splitting the difference: it's one offer or the other.
+
+3
+00:00:07,300 --> 00:00:11,150
+According to CMS, the provider's offer wins 85% of the time. CMS · 1,145,039 decisions, Jul–Dec 2025
+
+4
+00:00:11,300 --> 00:00:13,750
+So I took a deeper look at the data. Rebuilt from 3 million raw CMS claim lines
+
+5
+00:00:13,900 --> 00:00:16,950
+Step 1 · Two public CMS files
+
+6
+00:00:17,100 --> 00:00:21,550
+Step 2 · Join on service code. 3,007,933 lines in, 3,007,933 out. Nothing dropped.
+
+7
+00:00:21,700 --> 00:00:24,150
+Step 3 · Roll up to 1,145,029 disputes
+
+8
+00:00:24,300 --> 00:00:27,150
+Result: 85.4%. CMS: 85.4%. Rebuilt independently. Same answer.
+
+9
+00:00:27,300 --> 00:00:30,550
+But 85% only counts decided disputes
+
+10
+00:00:30,700 --> 00:00:34,550
+Every closed dispute: 67% won, 19% ineligible
+
+11
+00:00:34,700 --> 00:00:38,550
+Winning offers: 2.5× to 25.0× the QPA. Median winning offer ÷ QPA (qualifying payment amount), by service type
+
+12
+00:00:38,700 --> 00:00:41,550
+Before filing: check eligibility. CMS's top reasons a dispute is ruled ineligible:
+
+13
+00:00:41,700 --> 00:00:44,750
+Then look up your service and state
+
+14
+00:00:44,900 --> 00:00:47,850
+Emergency · AR: 88% of 14,555 past decisions. Past outcomes with the sample size, not a prediction.
+
+15
+00:00:48,000 --> 00:00:53,850
+Live dashboard, methodology, code and data sources: on my profile.

@@ -1,0 +1,22 @@
+# CMS raw files are ~3 GB; re-download with: python analysis/fetch_data.py --refresh
+# (sources_manifest.json keeps the URLs and sha256 fingerprints)
+data/raw/*
+!data/raw/sources_manifest.json
+data/processed/
+__pycache__/
+
+# private working files (posting plans, drafts, earlier cuts)
+content/personal/
+content/templates/
+docs/
+
+# render intermediates and earlier experiments
+video/_*
+video/**/stills/
+video/ep2/*.png
+video/hybrid/
+video/v2/
+video/build_hybrid.py
+video/build_v2.py
+video/build_motion.py
+video/episode_short.*

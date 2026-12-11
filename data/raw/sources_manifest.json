@@ -1,0 +1,68 @@
+{
+  "federal-idr-puf-2025-q3.zip": {
+    "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip",
+    "access_date": "2026-12-10",
+    "bytes": 1577396834,
+    "sha256": "f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8"
+  },
+  "federal-idr-puf-2025-q4.zip": {
+    "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+    "access_date": "2026-12-10",
+    "bytes": 1411010831,
+    "sha256": "60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9"
+  },
+  "federal-idr-supplemental-tables-2025-q3.xlsx": {
+    "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3",
+    "access_date": "2026-12-10",
+    "bytes": 25878,
+    "sha256": "e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e"
+  },
+  "federal-idr-supplemental-tables-2025-q4.xlsx": {
+    "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+    "access_date": "2026-12-10",
+    "bytes": 26144,
+    "sha256": "69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8"
+  },
+  "federal-idr-supplemental-background-2025-q3-2025-q4.pdf": {
+    "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+    "access_date": "2026-12-10",
+    "bytes": 372510,
+    "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4"
+  },
+  "federal-idr-puf-data-dictionary.xlsx": {
+    "url": "https://www.cms.gov/files/document/federal-idr-puf-data-dictionary.xlsx",
+    "access_date": "2026-12-10",
+    "bytes": 32655,
+    "sha256": "dcdb3c2082df311778589652e71bf3ff47d3d3a92650fbd0adebba0a3f96bf76"
+  },
+  "federal-idr-puf-general-information.pdf": {
+    "url": "https://www.cms.gov/files/document/federal-idr-puf-general-information.pdf",
+    "access_date": "2026-12-10",
+    "bytes": 424029,
+    "sha256": "b5a794eb7845abfd77ba0d99ce4fb02863e99bee01298868c3b2cebafe944de9"
+  },
+  "federal-idr-supplemental-tables-general-information.pdf": {
+    "url": "https://www.cms.gov/files/document/federal-idr-supplemental-tables-general-information.pdf",
+    "access_date": "2026-12-10",
+    "bytes": 420213,
+    "sha256": "8f7a1b032040ae0c9b8baee9ea5e1f84d6186049fc3d091318fcd640f86762ca"
+  },
+  "federal-idr-puf-data-disclaimer-user-agreement.pdf": {
+    "url": "https://www.cms.gov/files/document/federal-idr-puf-data-disclaimer-user-agreement.pdf",
+    "access_date": "2026-12-10",
+    "bytes": 420859,
+    "sha256": "1762e35d383a082dcd4db904c568e888f072c54fdec3cd9e45887473ed0196e5"
+  },
+  "federal-idr-operations-final-rule-fact-sheet.html": {
+    "url": "https://www.cms.gov/newsroom/fact-sheets/federal-independent-dispute-resolution-operations-final-rule",
+    "access_date": "2026-12-10",
+    "bytes": 65988,
+    "sha256": "38b143daaa67ba48262d1d1e31da4825e89b9b1a7f4213b7f16579acac5c2317"
+  },
+  "federal-idr-operations-implementation-timeline.pdf": {
+    "url": "https://www.cms.gov/files/document/federal-idr-operations-implementation-timeline.pdf",
+    "access_date": "2026-12-10",
+    "bytes": 229283,
+    "sha256": "ee90c59749cbbee2ae061f44832e724dfeebf389dd441c5a01b4a7eb07d0afe1"
+  }
+}

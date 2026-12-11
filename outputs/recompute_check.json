@@ -1,0 +1,77 @@
+{
+  "F01": {
+    "independent": 3007933,
+    "ledger": 3007933,
+    "match": true
+  },
+  "F02": {
+    "independent": 1145029,
+    "ledger": 1145029,
+    "match": true
+  },
+  "F03": {
+    "independent": 85.4,
+    "ledger": 85.4,
+    "match": true
+  },
+  "D01": {
+    "independent": 16.6,
+    "ledger": 16.6,
+    "match": true
+  },
+  "D02": {
+    "independent": 84.5,
+    "ledger": 84.5,
+    "match": true
+  },
+  "T01": {
+    "independent": 61.8,
+    "ledger": 61.8,
+    "match": true
+  },
+  "Q01": {
+    "independent": 394,
+    "ledger": 394,
+    "match": true
+  },
+  "Q02": {
+    "independent": 469,
+    "ledger": 469,
+    "match": true
+  },
+  "E02": {
+    "independent": 18.7,
+    "ledger": 18.7,
+    "match": true
+  },
+  "E03": {
+    "independent": 67.4,
+    "ledger": 67.4,
+    "match": true
+  },
+  "G01 air items": {
+    "independent": 27148,
+    "ledger": 27148,
+    "match": true
+  },
+  "G01 air disputes": {
+    "independent": 20635,
+    "ledger": 20635,
+    "match": true
+  },
+  "G02 mixed outcomes": {
+    "independent": 0,
+    "ledger": 0,
+    "match": true
+  },
+  "R01": {
+    "independent": 85.2,
+    "ledger": 85.2,
+    "match": true
+  },
+  "F04 CMS total": {
+    "independent": 1145039.0,
+    "ledger": 1145039,
+    "match": true
+  }
+}

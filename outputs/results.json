@@ -1,0 +1,2376 @@
+{
+  "meta": {
+    "title": "Federal IDR under the No Surprises Act: what's inside the 85%",
+    "as_of": "2026-07-22",
+    "as_of_note": "CMS released the 2025 Q3 and Q4 PUF and supplemental tables on July 22, 2026 (portal extract generated 01/26/2026). Files downloaded 2026-12-10.",
+    "period": "Payment determinations closed July 1 - December 31, 2025",
+    "unit_of_analysis": "Payment determination: one dispute closed with a payment determination in the 2025 Q3 or Q4 Federal IDR PUF. Batched and bundled disputes count once. Offer-to-QPA ratios are measured per dispute line item, as in CMS Table 14.",
+    "ci_level": 95,
+    "min_cell": 30,
+    "min_cat": 5000,
+    "qa": {
+      "line_items": 3007933,
+      "disputes": 1145029,
+      "multi_state_disputes": 5647,
+      "mapped_share_pct": 91.6
+    }
+  },
+  "video": [
+    "CTX_85",
+    "F04",
+    "F01",
+    "F02",
+    "F03",
+    "F05",
+    "G01",
+    "G02",
+    "J01",
+    "E02",
+    "E03",
+    "D02",
+    "Q04",
+    "X02",
+    "CTX_FEE",
+    "CTX_GAP",
+    "CTX_PORTAL",
+    "CTX_VOL",
+    "CTX_ELIG",
+    "CTX_30D",
+    "CTX_PD",
+    "CTX_CONC",
+    "E01"
+  ],
+  "results": {
+    "F01": {
+      "statement": "The two 2025 PUF files hold 3,007,933 dispute line items closed with a payment determination.",
+      "value": 3007933,
+      "display": "3,007,933",
+      "unit": "",
+      "label": "fact",
+      "denominator": "line items (one billed item or service each) in disputes that reached a decision",
+      "n": 3007933,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:208",
+      "caveats": [
+        "One line item = one item or service under dispute. A batched dispute can have hundreds."
+      ],
+      "extra": {
+        "spoken": "3 million"
+      }
+    },
+    "F02": {
+      "statement": "They roll up to 1,145,029 payment determinations (disputes).",
+      "value": 1145029,
+      "display": "1,145,029",
+      "unit": "",
+      "label": "fact",
+      "denominator": "disputes, each with one payment determination",
+      "n": 3007933,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:212",
+      "caveats": [
+        "Outcome, default status, practice size and time to decision are dispute-level fields and were identical on every line of each dispute (checked)."
+      ],
+      "extra": {
+        "spoken": "1.1 million"
+      }
+    },
+    "F03": {
+      "statement": "Providers, facilities or air ambulance providers prevailed in 85.4% of payment determinations (977,661 of 1,145,029).",
+      "value": 85.4,
+      "display": "85%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of payment determinations (disputes decided)",
+      "n": 1145029,
+      "ci": [
+        85.3,
+        85.4
+      ],
+      "ci_method": "Wilson score interval (sampling error only; it is tiny at this size)",
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:216",
+      "caveats": [
+        "Counts each dispute once, however many line items it has.",
+        "Split decisions (batched disputes decided partly each way) are in the denominator, as in CMS's tables."
+      ],
+      "extra": {
+        "prov": 977661,
+        "plan": 165982,
+        "split": 1384,
+        "nr": 2,
+        "plan_pct": 14.5,
+        "split_pct": 0.12,
+        "by_quarter": {
+          "2025 Q3": 86.8,
+          "2025 Q4": 83.8
+        }
+      }
+    },
+    "F04": {
+      "statement": "CMS's own tables report 1,145,039 payment determinations, 85.4% for the provider side.",
+      "value": 85.4,
+      "display": "85.4%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of payment determinations in CMS's own tables",
+      "n": 2,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:225",
+      "caveats": [],
+      "extra": {
+        "total": 1145039,
+        "prov": 977661
+      }
+    },
+    "F05": {
+      "statement": "Rebuilt from the PUF rows, the count is 10 determinations short of CMS's table (1,145,029 vs 1,145,039); the provider share is 85.4% in both.",
+      "value": 10,
+      "display": "10",
+      "unit": "",
+      "label": "fact",
+      "denominator": "determinations: CMS's table count minus the public file's count",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:228",
+      "caveats": [
+        "CMS notes that a very small number of disputes closed as payment determinations have every line item marked ineligible; those are left out of the PUF. That is the likely reason for the gap, but the PUF can't confirm it."
+      ],
+      "extra": {}
+    },
+    "E01": {
+      "statement": "Health plans challenged the eligibility of 42% of disputes initiated in the second half of 2025 (574,128 of 1,372,563).",
+      "value": 41.8,
+      "display": "42%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of initiated disputes",
+      "n": 2,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:239",
+      "caveats": [
+        "A challenge is not a finding. The certified IDR entity decides eligibility."
+      ],
+      "extra": {
+        "challenged": 574128,
+        "initiated": 1372563
+      }
+    },
+    "E02": {
+      "statement": "19% of disputes closed in the second half of 2025 were found ineligible (271,399 of 1,449,900).",
+      "value": 18.7,
+      "display": "19%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of all closed disputes, any reason",
+      "n": 2,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:243",
+      "caveats": [
+        "Closed disputes in a half-year include disputes initiated earlier, so closures and initiations don't line up one to one.",
+        "'Other' closures are withdrawals, outside settlements and administrative closures (for example, neither party paid fees)."
+      ],
+      "extra": {
+        "closed": 1449900,
+        "ineligible": 271399,
+        "other": 33462,
+        "pd": 1145039,
+        "other_pct": 2.3,
+        "pd_pct": 79.0,
+        "by_quarter": [
+          {
+            "q": "2025 Q3",
+            "initiated": 653445,
+            "challenged": 272769,
+            "closed": 757852,
+            "pd_prov": 523465,
+            "pd_plan": 78837,
+            "pd_split": 595,
+            "ineligible": 135533,
+            "other": 19418
+          },
+          {
+            "q": "2025 Q4",
+            "initiated": 719118,
+            "challenged": 301359,
+            "closed": 692048,
+            "pd_prov": 454196,
+            "pd_plan": 87145,
+            "pd_split": 789,
+            "ineligible": 135866,
+            "other": 14044
+          }
+        ]
+      }
+    },
+    "E03": {
+      "statement": "Counted against every dispute closed, not only those decided, the provider side won 67% (977,661 of 1,449,900).",
+      "value": 67.4,
+      "display": "67%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of all closed disputes, any reason",
+      "n": 2,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:251",
+      "caveats": [
+        "This is a different denominator, not a correction of CMS's figure. CMS's 85% answers 'who wins a decision'; this answers 'how often does a closed dispute end in a provider win'."
+      ],
+      "extra": {}
+    },
+    "E04": {
+      "statement": "Read together: the 85% describes disputes that got through eligibility to a decision. 19% of closed disputes were ruled ineligible and never got that far.",
+      "value": null,
+      "display": "interpretation",
+      "unit": "",
+      "label": "interpretation",
+      "denominator": "Interpretation of E02 and E03.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:255",
+      "caveats": [],
+      "extra": {}
+    },
+    "D01": {
+      "statement": "17% of determinations were default decisions: one side didn't submit an offer or pay its fees (189,868).",
+      "value": 16.6,
+      "display": "17%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "Default Decision = 'Yes' / all payment determinations.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:262",
+      "caveats": [
+        "In a default, the certified IDR entity must rule for the party that submitted an offer and paid its fees."
+      ],
+      "extra": {
+        "by_quarter": {
+          "2025 Q3": 19.6,
+          "2025 Q4": 13.2
+        }
+      }
+    },
+    "D02": {
+      "statement": "The provider side won 90% of default decisions and 84.5% of contested ones.",
+      "value": 84.5,
+      "display": "84.5%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of contested decisions (no default)",
+      "n": 1144997,
+      "ci": [
+        84.4,
+        84.5
+      ],
+      "ci_method": "Wilson score interval",
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:266",
+      "caveats": [
+        "CMS reports the same split (90% and 84%) in its July 2026 background report."
+      ],
+      "extra": {
+        "default_pct": 90.0,
+        "default_n": 189868,
+        "contested_n": 955129
+      }
+    },
+    "Q01": {
+      "statement": "The median winning offer was 3.9 times the QPA (394% of it).",
+      "value": 394,
+      "display": "3.9×",
+      "unit": "% of QPA",
+      "label": "fact",
+      "denominator": "Median of 'Prevailing Party Offer as % of QPA' across line items where it is reported.",
+      "n": 2458606,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:276",
+      "caveats": [
+        "The QPA is what the initiating party reported and was not necessarily verified by the plan (CMS QPA disclaimer).",
+        "A ratio, not dollars: on low-cost codes a small dollar gap is a large percentage (CMS makes the same point)."
+      ],
+      "extra": {
+        "items": 2458606,
+        "q1": 215,
+        "q3": 815,
+        "share_reported": 81.7
+      }
+    },
+    "Q02": {
+      "statement": "When the provider side won, the median winning offer was 4.7× the QPA; when the plan won, 1.05×.",
+      "value": 469,
+      "display": "4.7×",
+      "unit": "% of QPA",
+      "label": "fact",
+      "denominator": "Median prevailing offer as % of QPA, split by payment determination outcome.",
+      "n": 2455503,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:282",
+      "caveats": [],
+      "extra": {
+        "plan_med": 105,
+        "prov_offer_med": 478,
+        "plan_offer_med": 100
+      }
+    },
+    "Q03": {
+      "statement": "The winning offer was above the QPA in 87% of determinations (CMS reports 87%).",
+      "value": 86.6,
+      "display": "87%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "Disputes with at least one line item whose prevailing offer exceeds the QPA, over all determinations. CMS: Table 12 row 'Prevailing Offer is Greater than the QPA' / total.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:289",
+      "caveats": [
+        "CMS's exact rule for batched disputes isn't published, and its footnote describes a different denominator than the one that reproduces 87%. Our rule gets within half a point; the exact rule is unknown."
+      ],
+      "extra": {
+        "k": 991843,
+        "cms_pct": 86.9,
+        "cms_k": 995270,
+        "with_ratio": 1079847
+      }
+    },
+    "Q04": {
+      "statement": "By service type, the median winning offer ranges from 2.5× the QPA (air ambulance) to 25.0× (neurology procedures).",
+      "value": 2504,
+      "display": "2.5× to 25.0×",
+      "unit": "% of QPA",
+      "label": "fact",
+      "denominator": "winning offer ÷ QPA, median per service type, line items with a reported ratio",
+      "n": 2458606,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:297",
+      "caveats": [
+        "Service types follow CMS's own CPT ranges from Table 14; where CMS ranges overlap, the narrowest range wins."
+      ],
+      "extra": {
+        "by_cat": [
+          {
+            "cat": "Air ambulance",
+            "median": 246,
+            "q1": 162,
+            "q3": 495,
+            "items": 26598
+          },
+          {
+            "cat": "Emergency department",
+            "median": 329,
+            "q1": 196,
+            "q3": 595,
+            "items": 894626
+          },
+          {
+            "cat": "Critical care",
+            "median": 330,
+            "q1": 211,
+            "q3": 511,
+            "items": 35690
+          },
+          {
+            "cat": "Anesthesia",
+            "median": 334,
+            "q1": 202,
+            "q3": 814,
+            "items": 164892
+          },
+          {
+            "cat": "Inpatient and observation",
+            "median": 366,
+            "q1": 199,
+            "q3": 777,
+            "items": 58383
+          },
+          {
+            "cat": "Pulmonary",
+            "median": 422,
+            "q1": 226,
+            "q3": 855,
+            "items": 7090
+          },
+          {
+            "cat": "Injections and infusions",
+            "median": 426,
+            "q1": 220,
+            "q3": 775,
+            "items": 96343
+          },
+          {
+            "cat": "Radiology",
+            "median": 432,
+            "q1": 257,
+            "q3": 720,
+            "items": 417993
+          },
+          {
+            "cat": "Pathology and lab",
+            "median": 447,
+            "q1": 218,
+            "q3": 862,
+            "items": 322126
+          },
+          {
+            "cat": "Cardiovascular",
+            "median": 474,
+            "q1": 259,
+            "q3": 951,
+            "items": 34670
+          },
+          {
+            "cat": "Vascular diagnostics",
+            "median": 685,
+            "q1": 411,
+            "q3": 986,
+            "items": 12251
+          },
+          {
+            "cat": "Surgery",
+            "median": 1469,
+            "q1": 384,
+            "q3": 5514,
+            "items": 128739
+          },
+          {
+            "cat": "Neurology procedures",
+            "median": 2504,
+            "q1": 881,
+            "q3": 6682,
+            "items": 96267
+          }
+        ],
+        "check_vs_cms": [
+          {
+            "specialty": "Emergency Department Services",
+            "cms_q4": 334.0,
+            "ours_q4": 334
+          },
+          {
+            "specialty": "Radiology",
+            "cms_q4": 398.0,
+            "ours_q4": 398
+          },
+          {
+            "specialty": "Pathology and Laboratory",
+            "cms_q4": 440.0,
+            "ours_q4": 440
+          },
+          {
+            "specialty": "Anesthesia",
+            "cms_q4": 361.0,
+            "ours_q4": 359
+          },
+          {
+            "specialty": "Surgery",
+            "cms_q4": 1503.0,
+            "ours_q4": 1498
+          },
+          {
+            "specialty": "Neurology and Neuromuscular Procedures",
+            "cms_q4": 2585.0,
+            "ours_q4": 2585
+          },
+          {
+            "specialty": "Hydration, Therapeutic, Prophylactic, Diagnostic Injections and Infusions and Chemotherapy and Other Highly Complex Biologic Agent Administration",
+            "cms_q4": 424.0,
+            "ours_q4": 424
+          },
+          {
+            "specialty": "Hospital Inpatient and Observation Care Services",
+            "cms_q4": 370.0,
+            "ours_q4": 370
+          },
+          {
+            "specialty": "Critical Care Services",
+            "cms_q4": 347.0,
+            "ours_q4": 347
+          },
+          {
+            "specialty": "Cardiovascular",
+            "cms_q4": 474.0,
+            "ours_q4": 474
+          },
+          {
+            "specialty": "Air Ambulance",
+            "cms_q4": 237.0,
+            "ours_q4": 237
+          },
+          {
+            "specialty": "Noninvasive Vascular Diagnostic Studies",
+            "cms_q4": 671.0,
+            "ours_q4": 671
+          },
+          {
+            "specialty": "Pulmonary",
+            "cms_q4": 416.0,
+            "ours_q4": 416
+          }
+        ]
+      }
+    },
+    "Q05": {
+      "statement": "A typical winning offer is a multiple of the QPA in every service type, but how big a multiple depends heavily on what was billed. The overall median is not a number to plan around.",
+      "value": null,
+      "display": "interpretation",
+      "unit": "",
+      "label": "interpretation",
+      "denominator": "Interpretation of Q01 and Q04.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:305",
+      "caveats": [],
+      "extra": {}
+    },
+    "T01": {
+      "statement": "62% of determinations were made within 30 business days of initiation (707,866).",
+      "value": 61.8,
+      "display": "62%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "'Length of Time to Make Determination' (business days from initiation to determination) <= 30.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:311",
+      "caveats": [
+        "30 business days is the regulatory target for a determination after the IDR entity is selected; this field counts from initiation, as CMS's own figure does.",
+        "Time until the plan actually pays is not in the data."
+      ],
+      "extra": {
+        "k": 707866
+      }
+    },
+    "T02": {
+      "statement": "The median time to a determination fell from 28 business days in Q3 to 23 in Q4 2025.",
+      "value": 23.0,
+      "display": "23",
+      "unit": "business days",
+      "label": "fact",
+      "denominator": "Median 'Length of Time to Make Determination' by closing quarter.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:315",
+      "caveats": [
+        "Closing-quarter medians mix new disputes with backlog cases closed that quarter."
+      ],
+      "extra": {
+        "q3": 28.0,
+        "q4": 23.0,
+        "p90": 76.0,
+        "median": 25.0
+      }
+    },
+    "P01": {
+      "statement": "Practices and facilities with fewer than 20 employees were in 11% of determinations (131,044).",
+      "value": 11.4,
+      "display": "11%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "Practice/Facility Size = 'Fewer than 20 Employees' / all determinations.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:330",
+      "caveats": [
+        "Size is self-reported by the provider on the Notice of Offer form, and is 'N/R' when the provider submitted no offer.",
+        "A large group can bill under a small entity, so size is not the same as 'independent'."
+      ],
+      "extra": {}
+    },
+    "P02": {
+      "statement": "In contested determinations, the under-20-employee group prevailed 86.2% of the time, against 84.0% for larger groups (+2.2 points).",
+      "value": 2.2,
+      "display": "+2.2 pts",
+      "unit": "points",
+      "label": "fact",
+      "denominator": "Provider-side win rate among Default Decision = 'No' determinations, by self-reported practice size.",
+      "n": 936297,
+      "ci": [
+        2.0,
+        2.4
+      ],
+      "ci_method": "Normal approximation for a difference in proportions (sampling error only)",
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:333",
+      "caveats": [
+        "An association, not an effect of size: service mix, state and who represents the practice all differ by size."
+      ],
+      "extra": {
+        "by_size": [
+          {
+            "size": "Fewer than 20 Employees",
+            "n": 113524,
+            "prov_pct": 86.2,
+            "ci": [
+              86.0,
+              86.4
+            ]
+          },
+          {
+            "size": "20-50 Employees",
+            "n": 378164,
+            "prov_pct": 82.5,
+            "ci": [
+              82.4,
+              82.6
+            ]
+          },
+          {
+            "size": "51-100 Employees",
+            "n": 123356,
+            "prov_pct": 86.2,
+            "ci": [
+              86.0,
+              86.4
+            ]
+          },
+          {
+            "size": "101-500 Employees",
+            "n": 205534,
+            "prov_pct": 85.6,
+            "ci": [
+              85.5,
+              85.8
+            ]
+          },
+          {
+            "size": "Over 500 Employees",
+            "n": 115719,
+            "prov_pct": 83.8,
+            "ci": [
+              83.6,
+              84.0
+            ]
+          }
+        ],
+        "small_pct": 86.2,
+        "larger_pct": 84.0
+      }
+    },
+    "P03": {
+      "statement": "When practice size is blank (the provider filed no offer), the plan won 99% of 9,157 determinations.",
+      "value": 99.2,
+      "display": "99%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "Plan-prevailing share where Practice/Facility Size = 'N/R'.",
+      "n": 9157,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:339",
+      "caveats": [
+        "Size is collected on the provider's offer form, so 'N/R' mostly marks disputes where the provider didn't submit an offer."
+      ],
+      "extra": {}
+    },
+    "H1_V": {
+      "statement": "Supported: the 85% rebuilds from the public line-item file, with 10 fewer determinations than CMS's 1,145,039.",
+      "value": "supported",
+      "display": "Supported",
+      "unit": "",
+      "label": "fact",
+      "denominator": "H1: CMS's headline share can be rebuilt from the PUF. Rule: within 1 percentage point and 0.1% of the count.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:344",
+      "caveats": [],
+      "extra": {}
+    },
+    "H2_V": {
+      "statement": "Supported: with ineligible and other closures counted, the provider side won 67% of closed disputes, not 85%.",
+      "value": "supported",
+      "display": "Supported",
+      "unit": "",
+      "label": "interpretation",
+      "denominator": "H2: the headline overstates how often a filed dispute ends in a provider win, because ineligible disputes are outside its denominator. Rule: share falls by 10+ points.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:346",
+      "caveats": [],
+      "extra": {}
+    },
+    "H3_V": {
+      "statement": "Not supported: removing default decisions moves the provider share from 85.4% to 84.5%.",
+      "value": "not supported",
+      "display": "Not supported",
+      "unit": "",
+      "label": "fact",
+      "denominator": "H3: default decisions (one side didn't participate) drive the high provider win rate. Rule: excluding defaults lowers it by 5+ points.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:349",
+      "caveats": [],
+      "extra": {}
+    },
+    "H4_V": {
+      "statement": "Supported: winning offers sit well above the QPA in every service type, with a wide spread between types.",
+      "value": "supported",
+      "display": "Supported",
+      "unit": "",
+      "label": "fact",
+      "denominator": "H4: the winning offer is typically above the QPA, and by how much varies by service type. Rule: median > 1× QPA overall and type medians differ by 2× or more.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:352",
+      "caveats": [],
+      "extra": {}
+    },
+    "H5_V": {
+      "statement": "Supported: 62% within 30 business days, and the median fell quarter to quarter.",
+      "value": "supported",
+      "display": "Supported",
+      "unit": "",
+      "label": "fact",
+      "denominator": "H5: most determinations now arrive within 30 business days of initiation. Rule: more than 50%.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:355",
+      "caveats": [],
+      "extra": {}
+    },
+    "H6_V": {
+      "statement": "Not supported: the under-20 group won slightly more often in contested cases (+2.2 points).",
+      "value": "not supported",
+      "display": "Not supported",
+      "unit": "",
+      "label": "fact",
+      "denominator": "H6: small practices (fewer than 20 employees) prevail less often than larger ones in contested determinations. Rule: lower by 2+ points.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:357",
+      "caveats": [],
+      "extra": {}
+    },
+    "U01": {
+      "statement": "Unknown: whether, when and how much the plan actually paid after a determination. The PUF ends at the decision.",
+      "value": "unknown",
+      "display": "Unknown",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Not in the PUF or supplemental tables.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:360",
+      "caveats": [],
+      "extra": {}
+    },
+    "U02": {
+      "statement": "Unknown: the dollar value of the winning offers for a given determination. Dollar amounts sit in a separate QPA-and-offers tab that has no dispute ID to link it.",
+      "value": "unknown",
+      "display": "Unknown",
+      "unit": "",
+      "label": "fact",
+      "denominator": "The PUF's 'QPA and Offers' tab carries dollar amounts but no Dispute Number or DLI Number.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:362",
+      "caveats": [],
+      "extra": {}
+    },
+    "U03": {
+      "statement": "Unknown: why a given dispute was found ineligible, by service type or state. The PUF only holds disputes that reached a determination.",
+      "value": "unknown",
+      "display": "Unknown",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Ineligible line items are excluded from the PUF; CMS publishes only totals.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:364",
+      "caveats": [],
+      "extra": {}
+    },
+    "CTX_85": {
+      "statement": "CMS: providers, facilities or air ambulance providers were the prevailing party in approximately 85% of payment determinations in July-December 2025, down from 88% in the first half.",
+      "value": "85%",
+      "display": "85%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "of payment determinations, Jul–Dec 2025 (CMS's wording)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "h1": 88,
+        "h2": 85
+      }
+    },
+    "CTX_ELIG": {
+      "statement": "CMS: about 69% of disputes were found ineligible in the first half of 2022, falling to 19% in the second half of 2025.",
+      "value": "69% → 19%",
+      "display": "69% → 19%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "of closed disputes found ineligible, per half-year (CMS)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "h1_2022": 69,
+        "h2_2024": 20,
+        "h2_2025": 19
+      }
+    },
+    "CTX_REASON": {
+      "statement": "CMS: since late 2024 the most frequent ineligibility reasons are an unfinished 90-day cooling-off period, or a specified state law or All-Payer Model Agreement that applies instead.",
+      "value": "Cooling-off · state law",
+      "display": "Cooling-off · state law",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_BENCH": {
+      "statement": "CMS: plans often benchmarked offers to the QPA; providers often benchmarked to past out-of-network payments and past in-network rates.",
+      "value": "QPA vs. past rates",
+      "display": "QPA vs. past rates",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_CONC": {
+      "statement": "CMS: the top ten initiating parties or their representatives accounted for about 66% of disputes initiated in July-December 2025.",
+      "value": "66%",
+      "display": "66%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "of disputes initiated, Jul–Dec 2025 (CMS)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_PORTAL": {
+      "statement": "CMS: the federal government launched the Federal IDR portal on April 15, 2022.",
+      "value": "April 15, 2022",
+      "display": "April 15, 2022",
+      "unit": "",
+      "label": "fact",
+      "denominator": "n/a (a date)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_VOL": {
+      "statement": "CMS: 1,372,563 disputes were initiated in July-December 2025, 16% more than the 1,186,812 initiated in January-June 2025.",
+      "value": "1,186,812 → 1,372,563",
+      "display": "1,186,812 → 1,372,563",
+      "unit": "",
+      "label": "fact",
+      "denominator": "disputes initiated per half-year (CMS)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "h1_2025": 1186812,
+        "h2_2025": 1372563,
+        "growth_pct": 16
+      }
+    },
+    "CTX_30D": {
+      "statement": "CMS: 62% of payment determinations in July-December 2025 were made within 30 business days, up from 37% in January-June 2025.",
+      "value": "37% → 62%",
+      "display": "37% → 62%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "of payment determinations made within 30 business days (CMS)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "h1_2025": 37,
+        "h2_2025": 62
+      }
+    },
+    "CTX_PD": {
+      "statement": "CMS: certified IDR entities made 1,145,039 payment determinations in July-December 2025, up 6% from 1,082,247 in January-June 2025.",
+      "value": "1,082,247 → 1,145,039",
+      "display": "1,082,247 → 1,145,039",
+      "unit": "",
+      "label": "fact",
+      "denominator": "payment determinations per half-year (CMS)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "h1_2025": 1082247,
+        "h2_2025": 1145039
+      }
+    },
+    "CTX_RULE": {
+      "statement": "Federal IDR Operations final rule, published in the Federal Register June 4, 2026 (91 FR 33900): CMS says it will improve eligibility determinations and speed up payment determinations.",
+      "value": "91 FR 33900",
+      "display": "91 FR 33900",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "Federal Register, 91 FR 33900 (June 4, 2026), as cited in the CMS background report (footnote 15)",
+        "url": "https://www.federalregister.gov/documents/2026/06/04/2026-11140/federal-independent-dispute-resolution-operations",
+        "sha256": null,
+        "access_date": "2026-12-10"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_DEF": {
+      "statement": "CMS: default decisions fell from 22% of payment determinations in January-June 2025 to 17% in July-December 2025.",
+      "value": "22% → 17%",
+      "display": "22% → 17%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "h1_2025": 22,
+        "h2_2025": 17
+      }
+    },
+    "CTX_NONDEF": {
+      "statement": "CMS: the provider side's win rate in non-default decisions fell from 87% in January-June 2025 to 84% in July-December 2025.",
+      "value": "87% → 84%",
+      "display": "87% → 84%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "h1_2025": 87,
+        "h2_2025": 84
+      }
+    },
+    "CTX_MIX": {
+      "statement": "CMS: emergency department services made up 52% of payment determinations in July-December 2025, and radiology 15%.",
+      "value": "52% · 15%",
+      "display": "52% · 15%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "ed": 52,
+        "radiology": 15
+      }
+    },
+    "CTX_TOP3": {
+      "statement": "CMS: the top three initiating parties accounted for about 38% of disputes initiated in July-December 2025.",
+      "value": "38%",
+      "display": "38%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_LOWD": {
+      "statement": "CMS: low-dollar items and services show higher winning offers as a percentage of the QPA, partly because a small dollar difference is a large percentage difference.",
+      "value": "Low-dollar caveat",
+      "display": "Low-dollar caveat",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_BATCHED": {
+      "statement": "CMS: batched disputes were about 31% (357,043) of payment determinations in July-December 2025.",
+      "value": "31%",
+      "display": "31%",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. Verification: the sentence was matched by regex in the text of the CMS PDF on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-background-2025-q3-2025-q4.pdf",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-background-2025-q3-2025-q4",
+        "sha256": "7f9676797d0d1e06185e614b3cc1369017b1473d77b8e65a4e2bcf8107c857c4",
+        "access_date": "2026-12-10",
+        "note": "CMS, Supplemental Background on the Federal IDR PUF, July 1 - December 31, 2025 (as of July 22, 2026)"
+      },
+      "code": "analysis/run_analysis.py:422",
+      "caveats": [
+        "Paraphrased from CMS's report in plain words; see the source for exact wording."
+      ],
+      "extra": {
+        "pct": 31,
+        "n": 357043
+      }
+    },
+    "REC1": {
+      "statement": "Check eligibility before you file: the 90-day cooling-off period, whether a state law or All-Payer Model applies, and whether items can be batched.",
+      "value": 1,
+      "display": "1",
+      "unit": "",
+      "label": "recommendation",
+      "denominator": "Recommendation drawn from the supporting claims. Not legal or billing advice.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:435",
+      "caveats": [],
+      "extra": {
+        "why": "19% of closed disputes were found ineligible, and plans challenged eligibility in 42%. An ineligible dispute costs fees and time and produces no decision.",
+        "effort": "Low",
+        "impact": "High"
+      }
+    },
+    "REC2": {
+      "statement": "Submit your offer and pay your fees on time, every time.",
+      "value": 2,
+      "display": "2",
+      "unit": "",
+      "label": "recommendation",
+      "denominator": "Recommendation drawn from the supporting claims. Not legal or billing advice.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:435",
+      "caveats": [],
+      "extra": {
+        "why": "17% of determinations were defaults, decided for the side that filed and paid. Where size was blank because the provider filed no offer, the plan won 99% of the time.",
+        "effort": "Low",
+        "impact": "High"
+      }
+    },
+    "REC3": {
+      "statement": "Look up outcomes for your own service type, not the headline.",
+      "value": 3,
+      "display": "3",
+      "unit": "",
+      "label": "recommendation",
+      "denominator": "Recommendation drawn from the supporting claims. Not legal or billing advice.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:435",
+      "caveats": [],
+      "extra": {
+        "why": "The median winning offer ranges from 2.5× to 25.0× the QPA depending on the service. Use 'Check a dispute type' and read the sample size.",
+        "effort": "Low",
+        "impact": "Medium"
+      }
+    },
+    "REC4": {
+      "statement": "Write down the basis for your offer: past out-of-network payments and in-network rates for the same service.",
+      "value": 4,
+      "display": "4",
+      "unit": "",
+      "label": "recommendation",
+      "denominator": "Recommendation drawn from the supporting claims. Not legal or billing advice.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:435",
+      "caveats": [],
+      "extra": {
+        "why": "CMS reports that providers who prevail tend to benchmark to those, while plans benchmark to the QPA.",
+        "effort": "Medium",
+        "impact": "Medium"
+      }
+    },
+    "REC5": {
+      "statement": "Plan cash flow for weeks to months before a decision, and track payment after it.",
+      "value": 5,
+      "display": "5",
+      "unit": "",
+      "label": "recommendation",
+      "denominator": "Recommendation drawn from the supporting claims. Not legal or billing advice.",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:435",
+      "caveats": [],
+      "extra": {
+        "why": "62% of determinations arrived within 30 business days of initiation; one in ten took 76 business days or more. Payment timing after the decision isn't in the public data.",
+        "effort": "Low",
+        "impact": "Medium"
+      }
+    },
+    "X01": {
+      "statement": "Example lookup (emergency department, TX, fewer than 20 employees): 9,317 determinations, 88% to the provider side; median winning offer 5.2× the QPA when the provider side won and 1.0× when the plan won.",
+      "value": 88.2,
+      "display": "88%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "The 'Check a dispute type' tool's cell for this service type, state and practice size: past public outcomes, not a prediction.",
+      "n": 9317,
+      "ci": [
+        87.6,
+        88.9
+      ],
+      "ci_method": "Wilson score interval",
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:441",
+      "caveats": [
+        "A sample of past determinations, not a forecast for any dispute.",
+        "Disputes ruled ineligible are not in the file."
+      ],
+      "extra": {
+        "cat": "Emergency department",
+        "state": "TX",
+        "size": "Fewer than 20 Employees",
+        "n": 9317,
+        "p": 8222,
+        "ci": [
+          87.6,
+          88.9
+        ],
+        "df": 18.4,
+        "cn": 7601,
+        "cp": 87.3,
+        "qp": 517,
+        "qpn": 8787,
+        "qh": 100,
+        "qhn": 1191,
+        "dm": 23.0,
+        "w30": 74.4
+      }
+    },
+    "G01": {
+      "statement": "The 3,007,933 line items come from two tabs of the public file: 2,980,785 emergency and non-emergency items (1,124,394 disputes) and 27,148 air ambulance items (20,635 disputes). No dispute appears in both tabs (0) or both quarters (0).",
+      "value": 3007933,
+      "display": "3,007,933",
+      "unit": "",
+      "label": "fact",
+      "denominator": "line items, by tab of the public file",
+      "n": 3007933,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:487",
+      "caveats": [],
+      "extra": {
+        "tabs": {
+          "Emergency and non-emergency": {
+            "line_items": 2980785,
+            "disputes": 1124394
+          },
+          "Air ambulance": {
+            "line_items": 27148,
+            "disputes": 20635
+          }
+        },
+        "in_both_tabs": 0,
+        "in_both_quarters": 0,
+        "items_per_dispute": {
+          "median": 1.0,
+          "mean": 2.63,
+          "max": 305
+        },
+        "ladder": [
+          {
+            "step": "Line items (both tabs)",
+            "one_row_is": "one item or service in a decided dispute",
+            "rows": 3007933
+          },
+          {
+            "step": "Line items + service type",
+            "one_row_is": "one item or service in a decided dispute",
+            "rows": 3007933
+          },
+          {
+            "step": "Disputes",
+            "one_row_is": "one dispute = one payment determination",
+            "rows": 1145029
+          },
+          {
+            "step": "Closed disputes (CMS tables)",
+            "one_row_is": "one dispute closed for any reason",
+            "rows": 1449900
+          }
+        ]
+      }
+    },
+    "G02": {
+      "statement": "Rolling line items up to disputes loses nothing: 0 disputes have different outcomes on different line items, and 0 have mixed default flags. 2 line items (2 disputes) have an outcome of N/R; they stay in the denominator and are not counted as provider wins.",
+      "value": 0,
+      "display": "0",
+      "unit": "",
+      "label": "fact",
+      "denominator": "disputes whose line items disagree on the outcome",
+      "n": 3007933,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:502",
+      "caveats": [],
+      "extra": {
+        "mixed": {
+          "outcome": 0,
+          "default": 0,
+          "size": 0,
+          "days": 0
+        },
+        "nr_items": 2,
+        "nr_disputes": 2
+      }
+    },
+    "J01": {
+      "statement": "Join receipt: 3,007,933 line items in, 3,007,933 out. 91.6% get a CMS service type (2,754,871): 2,722,412 fall in exactly one CPT range, 5,311 in two or more overlapping ranges (the narrowest wins), and 27,148 air ambulance items are typed by their tab. 253,062 (8.4%) match no range: 252,791 are not CPT-style codes and 271 are CPT numbers outside every range.",
+      "value": 91.6,
+      "display": "91.6%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of line items",
+      "n": 3007933,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:518",
+      "caveats": [
+        "The headline never passes through this join: outcome is a dispute-level field. The join only feeds the service-type breakdowns.",
+        "Unmatched items stay in every total and appear as 'All other services' in charts."
+      ],
+      "extra": {
+        "rows_in": 3007933,
+        "rows_out": 3007933,
+        "matched": 2754871,
+        "one_range": 2722412,
+        "multi_range": 5311,
+        "air_by_tab": 27148,
+        "no_range": 271,
+        "non_cpt": 252791,
+        "unmatched": 253062,
+        "unmatched_pct": 8.4,
+        "n_ranges": 41,
+        "top_unmatched": {
+          "J7030": 15645,
+          "J1885": 15259,
+          "Q9967": 14077,
+          "S5001": 11304,
+          "J2405": 10456,
+          "G0378": 9335
+        },
+        "top_multi": {
+          "99479": 1468,
+          "99469": 1038,
+          "99480": 914,
+          "99472": 486,
+          "99418": 290
+        }
+      }
+    },
+    "J02": {
+      "statement": "Join sensitivity: if the 5,311 items in overlapping ranges go to the widest range instead of the narrowest, the median winning offer moves by at most 0 percentage points of the QPA in any named service type. None of the overlaps involve a named type; they only move items between small types grouped as 'All other services'.",
+      "value": 0.0,
+      "display": "0 pts",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Median prevailing offer as % of QPA by service type, recomputed with multi-range codes assigned to the widest matching range; largest absolute change.",
+      "n": 2432008,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:542",
+      "caveats": [],
+      "extra": {
+        "diffs": {
+          "Emergency Department Services": 0.0,
+          "Radiology": 0.0,
+          "Surgery": 0.0,
+          "Anesthesia": 0.0,
+          "Pathology and Laboratory": 0.0,
+          "Neurology and Neuromuscular Procedures": 0.0,
+          "Hydration, Therapeutic, Prophylactic, Diagnostic Injections and Infusions and Chemotherapy and Other Highly Complex Biologic Agent Administration": 0.0,
+          "Cardiovascular": 0.0,
+          "Hospital Inpatient and Observation Care Services": 0.0,
+          "Critical Care Services": 0.0,
+          "Pulmonary": 0.0,
+          "Noninvasive Vascular Diagnostic Studies": 0.0
+        },
+        "moves": [
+          {
+            "narrowest": "Delivery/Birthing Room",
+            "widest": "Care Management Services"
+          },
+          {
+            "narrowest": "Dialysis",
+            "widest": "Vaccines, Toxoids"
+          },
+          {
+            "narrowest": "Gastroenterology",
+            "widest": "Vaccines, Toxoids"
+          },
+          {
+            "narrowest": "Inpatient Neonatal Intensive Care Services and Pediatric/Neonatal Critical Care Services",
+            "widest": "Care Management Services"
+          },
+          {
+            "narrowest": "Newborn Care Services",
+            "widest": "Care Management Services"
+          },
+          {
+            "narrowest": "Non-Face-to-Face Services",
+            "widest": "Care Management Services"
+          },
+          {
+            "narrowest": "Other Eval & Management",
+            "widest": "Care Management Services"
+          },
+          {
+            "narrowest": "Preventive Medicine Services",
+            "widest": "Prolonged Services"
+          },
+          {
+            "narrowest": "Psychiatry",
+            "widest": "Vaccines, Toxoids"
+          }
+        ],
+        "named_types_touched": []
+      }
+    },
+    "J03": {
+      "statement": "Service-type medians match CMS's Table 14 exactly for 11 of 13 types in Q4; the others are anesthesia 359% vs CMS 361%; surgery 1498% vs CMS 1503% of the QPA.",
+      "value": 11,
+      "display": "11 of 13",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Our Q4 median prevailing offer as % of QPA by Table 14 specialty, against the value CMS prints in Table 14.",
+      "n": 13,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:553",
+      "caveats": [
+        "Not caused by overlapping CPT ranges (see J02). The cause is unknown; CMS does not publish its exact assignment rule."
+      ],
+      "extra": {
+        "mismatches": [
+          {
+            "type": "Anesthesia",
+            "cms": 361.0,
+            "ours": 359
+          },
+          {
+            "type": "Surgery",
+            "cms": 1503.0,
+            "ours": 1498
+          }
+        ]
+      }
+    },
+    "X02": {
+      "statement": "Lookup for the dispute followed through the lineage (DISP-2739187): emergency department, AR, any practice size: 14,555 determinations, 88% to the provider side.",
+      "value": 87.6,
+      "display": "88%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "of past decisions for this service type and state",
+      "n": 14555,
+      "ci": [
+        87.0,
+        88.1
+      ],
+      "ci_method": "Wilson score interval",
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:562",
+      "caveats": [
+        "A sample of past determinations, not a forecast for any dispute.",
+        "Disputes ruled ineligible are not in the file."
+      ],
+      "extra": {
+        "cat": "Emergency department",
+        "state": "AR",
+        "n": 14555,
+        "p": 12747,
+        "ci": [
+          87.0,
+          88.1
+        ],
+        "df": 18.1,
+        "cn": 11921,
+        "cp": 86.2,
+        "qp": 393,
+        "qpn": 15208,
+        "qh": 123,
+        "qhn": 2029,
+        "dm": 28.0,
+        "w30": 55.3
+      }
+    },
+    "R01": {
+      "statement": "Without air ambulance, the provider side won 85.2% of 1,124,394 determinations.",
+      "value": 85.2,
+      "display": "85.2%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "Provider-side share among disputes from the emergency and non-emergency tab only.",
+      "n": 1124394,
+      "ci": [
+        85.2,
+        85.3
+      ],
+      "ci_method": "Wilson score interval",
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:571",
+      "caveats": [],
+      "extra": {}
+    },
+    "R02": {
+      "statement": "Across the six largest service types and five largest states, the provider share runs from 81.7% (Anesthesia) to 88.3% (FL). The provider side wins most decisions in every one.",
+      "value": 81.7,
+      "display": "82–88%",
+      "unit": "%",
+      "label": "fact",
+      "denominator": "Provider-side share of determinations by service type (a dispute counts in each type it contains) and by state of service.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:588",
+      "caveats": [],
+      "extra": {
+        "by_cat": [
+          {
+            "group": "Emergency department",
+            "n": 617581,
+            "pct": 84.5,
+            "ci": [
+              84.4,
+              84.6
+            ]
+          },
+          {
+            "group": "Radiology",
+            "n": 197388,
+            "pct": 87.9,
+            "ci": [
+              87.8,
+              88.1
+            ]
+          },
+          {
+            "group": "Surgery",
+            "n": 133695,
+            "pct": 85.8,
+            "ci": [
+              85.6,
+              86.0
+            ]
+          },
+          {
+            "group": "Anesthesia",
+            "n": 129213,
+            "pct": 81.7,
+            "ci": [
+              81.5,
+              81.9
+            ]
+          },
+          {
+            "group": "Pathology and lab",
+            "n": 100084,
+            "pct": 82.2,
+            "ci": [
+              82.0,
+              82.5
+            ]
+          },
+          {
+            "group": "Neurology procedures",
+            "n": 72167,
+            "pct": 86.9,
+            "ci": [
+              86.6,
+              87.1
+            ]
+          }
+        ],
+        "by_state": [
+          {
+            "group": "TX",
+            "n": 469857,
+            "pct": 84.8,
+            "ci": [
+              84.7,
+              84.9
+            ]
+          },
+          {
+            "group": "AZ",
+            "n": 76661,
+            "pct": 83.6,
+            "ci": [
+              83.4,
+              83.9
+            ]
+          },
+          {
+            "group": "FL",
+            "n": 63691,
+            "pct": 88.3,
+            "ci": [
+              88.0,
+              88.5
+            ]
+          },
+          {
+            "group": "NJ",
+            "n": 59226,
+            "pct": 85.9,
+            "ci": [
+              85.6,
+              86.2
+            ]
+          },
+          {
+            "group": "CA",
+            "n": 46692,
+            "pct": 87.1,
+            "ci": [
+              86.8,
+              87.4
+            ]
+          }
+        ],
+        "all_majority": true
+      }
+    },
+    "R03": {
+      "statement": "Over time: 86.8% in 2025 Q3, 83.8% in 2025 Q4.",
+      "value": -3.0,
+      "display": "86.8% → 83.8%",
+      "unit": "pts",
+      "label": "fact",
+      "denominator": "Provider-side share of determinations by closing quarter.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:596",
+      "caveats": [
+        "CMS reports 88% for the first half of 2025 (cited); the PUF used here covers only the second half."
+      ],
+      "extra": {
+        "by_quarter": {
+          "2025 Q3": 86.8,
+          "2025 Q4": 83.8
+        }
+      }
+    },
+    "R04": {
+      "statement": "Simpson's-paradox check: the provider share fell from 2025 Q3 to 2025 Q4 overall, and moved the same way in 11 of 11 of the largest service types and states.",
+      "value": 11,
+      "display": "11 of 11",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Sign of the Q4 minus Q3 change in provider-side share, overall and within each of the largest service types and states.",
+      "n": 1145029,
+      "ci": null,
+      "ci_method": null,
+      "status": "MY CALCULATION",
+      "source": {
+        "file": "data/raw/federal-idr-puf-2025-q3.zip + federal-idr-puf-2025-q4.zip (CSV tabs: OON Emergency & Non-Emergency, OON Air Ambulance)",
+        "url": "https://downloads.cms.gov/files/federal-idr-puf-2025-q4.zip",
+        "sha256": "Q3 f31566114391f01fb8c948a9d34f672a636e0402ab9cfa137dacce95db0ed0f8 · Q4 60cac5a2c8af73418312974be14f7e225d560b0d2faed2bf3e20688dc317ada9",
+        "access_date": "2026-12-10",
+        "note": "Q3 file: https://downloads.cms.gov/files/federal-idr-puf-2025-q3.zip"
+      },
+      "code": "analysis/run_analysis.py:615",
+      "caveats": [],
+      "extra": {
+        "by_cat": {
+          "Emergency department": -4.9,
+          "Radiology": -2.5,
+          "Surgery": -2.9,
+          "Anesthesia": -0.9,
+          "Pathology and lab": -5.7,
+          "Neurology procedures": -3.8
+        },
+        "by_state": {
+          "TX": -5.5,
+          "AZ": -0.3,
+          "FL": -5.0,
+          "NJ": -1.8,
+          "CA": -0.4
+        },
+        "default": {
+          "Yes": -5.3,
+          "No": -2.2
+        },
+        "total_change": -3.0
+      }
+    },
+    "D03": {
+      "statement": "CMS's Table 12 counts 189,868 determinations where only one party submitted an offer and paid fees (17% of its 1,145,039); the public file's default flag gives 189,868, the same count.",
+      "value": 189868,
+      "display": "189,868",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Supplemental Table 12 'Only One Party Submitted an Offer and Paid Fees', Q3 + Q4, against PUF Default Decision = 'Yes'.",
+      "n": 2,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-supplemental-tables-2025-q3.xlsx + -q4.xlsx",
+        "url": "https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q4",
+        "sha256": "Q3 e24e8b9a884077c4ae2a5cf7ee8634a0e1d91ada19344a378e889cc57b6b456e · Q4 69a819c66ac30d9c46eaf1a8af41f8608e7616183e8c11bb8bad373999be1aa8",
+        "access_date": "2026-12-10",
+        "note": "Q3 tables: https://www.cms.gov/priorities/innovation/data-and-reports/2026/federal-idr-supplemental-tables-2025-q3"
+      },
+      "code": "analysis/run_analysis.py:631",
+      "caveats": [],
+      "extra": {
+        "cms": 189868,
+        "puf": 189868,
+        "cms_pct": 16.6
+      }
+    },
+    "CTX_FEE": {
+      "statement": "CMS: the 2026 final rules cut the federal administrative fee from $115 to $15 per party per dispute, for disputes initiated on or after June 11, 2026.",
+      "value": "$115 → $15",
+      "display": "$115 → $15",
+      "unit": "",
+      "label": "fact",
+      "denominator": "per party per dispute",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-operations-implementation-timeline.pdf",
+        "url": "https://www.cms.gov/files/document/federal-idr-operations-implementation-timeline.pdf",
+        "sha256": "ee90c59749cbbee2ae061f44832e724dfeebf389dd441c5a01b4a7eb07d0afe1",
+        "access_date": "2026-12-10",
+        "note": "CMS, Federal IDR Operations Final Rules Implementation Timeline (August 7, 2026)"
+      },
+      "code": "analysis/run_analysis.py:669",
+      "caveats": [
+        "Paraphrased from CMS in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_BATCH": {
+      "statement": "CMS: the new batching rules apply to disputes whose open negotiation period starts on or after November 1, 2026.",
+      "value": "November 1, 2026",
+      "display": "November 1, 2026",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. The sentence is matched by regex in the CMS document on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-operations-implementation-timeline.pdf",
+        "url": "https://www.cms.gov/files/document/federal-idr-operations-implementation-timeline.pdf",
+        "sha256": "ee90c59749cbbee2ae061f44832e724dfeebf389dd441c5a01b4a7eb07d0afe1",
+        "access_date": "2026-12-10",
+        "note": "CMS, Federal IDR Operations Final Rules Implementation Timeline (August 7, 2026)"
+      },
+      "code": "analysis/run_analysis.py:669",
+      "caveats": [
+        "Paraphrased from CMS in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_EFF": {
+      "statement": "CMS: most provisions of the final rules apply from August 3, 2026, their effective date; others wait for the new IDR Gateway, which CMS says is coming in late 2026.",
+      "value": "August 3, 2026",
+      "display": "August 3, 2026",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. The sentence is matched by regex in the CMS document on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-operations-implementation-timeline.pdf",
+        "url": "https://www.cms.gov/files/document/federal-idr-operations-implementation-timeline.pdf",
+        "sha256": "ee90c59749cbbee2ae061f44832e724dfeebf389dd441c5a01b4a7eb07d0afe1",
+        "access_date": "2026-12-10",
+        "note": "CMS, Federal IDR Operations Final Rules Implementation Timeline (August 7, 2026)"
+      },
+      "code": "analysis/run_analysis.py:669",
+      "caveats": [
+        "Paraphrased from CMS in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_FS": {
+      "statement": "CMS published its fact sheet on the Federal IDR Operations final rule on May 28, 2026.",
+      "value": "May 28, 2026",
+      "display": "May 28, 2026",
+      "unit": "",
+      "label": "fact",
+      "denominator": "Cited context, not computed here. The sentence is matched by regex in the CMS document on every build (analysis/run_analysis.py).",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-operations-final-rule-fact-sheet.html",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/federal-independent-dispute-resolution-operations-final-rule",
+        "sha256": "38b143daaa67ba48262d1d1e31da4825e89b9b1a7f4213b7f16579acac5c2317",
+        "access_date": "2026-12-10",
+        "note": "CMS fact sheet, Federal IDR Operations Final Rule"
+      },
+      "code": "analysis/run_analysis.py:669",
+      "caveats": [
+        "Paraphrased from CMS in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    },
+    "CTX_GAP": {
+      "statement": "CMS: a very small number of disputes close as payment determinations although every line item was marked ineligible or resubmission needed; such line items are not in the public use file. That is the likely reason the PUF has a few fewer determinations than CMS's tables.",
+      "value": "PUF scope",
+      "display": "PUF scope",
+      "unit": "",
+      "label": "fact",
+      "denominator": "n/a (explains the gap)",
+      "n": null,
+      "ci": null,
+      "ci_method": null,
+      "status": "VERIFIED",
+      "source": {
+        "file": "data/raw/federal-idr-puf-general-information.pdf",
+        "url": "https://www.cms.gov/files/document/federal-idr-puf-general-information.pdf",
+        "sha256": "b5a794eb7845abfd77ba0d99ce4fb02863e99bee01298868c3b2cebafe944de9",
+        "access_date": "2026-12-10",
+        "note": "CMS, Federal IDR PUF general information"
+      },
+      "code": "analysis/run_analysis.py:669",
+      "caveats": [
+        "Paraphrased from CMS in plain words; see the source for exact wording."
+      ],
+      "extra": {}
+    }
+  },
+  "lineage": {
+    "dispute": "DISP-2739187",
+    "lines": [
+      {
+        "dli": "DLI - 7539208",
+        "code": "90715",
+        "cat": "Vaccines",
+        "outcome": "Provider side",
+        "prev": "500%"
+      },
+      {
+        "dli": "DLI - 7539209",
+        "code": "90471",
+        "cat": "Vaccine administration",
+        "outcome": "Provider side",
+        "prev": "390%"
+      },
+      {
+        "dli": "DLI - 7539210",
+        "code": "12001",
+        "cat": "Surgery",
+        "outcome": "Provider side",
+        "prev": "346%"
+      },
+      {
+        "dli": "DLI - 7539211",
+        "code": "99283",
+        "cat": "Emergency department",
+        "outcome": "Provider side",
+        "prev": "473%"
+      }
+    ],
+    "states": [
+      "AR",
+      "AR",
+      "AR",
+      "AR"
+    ],
+    "ranges": [
+      {
+        "range": "99281 - 99288",
+        "specialty": "Emergency department"
+      },
+      {
+        "range": "70010 - 79999",
+        "specialty": "Radiology"
+      },
+      {
+        "range": "00100 - 01999",
+        "specialty": "Anesthesia"
+      },
+      {
+        "range": "10004 - 69990",
+        "specialty": "Surgery"
+      },
+      {
+        "range": "90476 - 91322",
+        "specialty": "Vaccines"
+      },
+      {
+        "range": "90460 - 90474",
+        "specialty": "Vaccine administration"
+      }
+    ],
+    "source_puf": "federal-idr-puf-2025-q3.zip + -q4.zip",
+    "source_t14": "federal-idr-supplemental-tables-2025-q4.xlsx"
+  }
+}
