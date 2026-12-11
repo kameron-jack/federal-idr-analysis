@@ -108,7 +108,7 @@
   // =============================================================== 02 · the method (11.2 - 27.0)
   head(11.2, 13.6, 1, "So I took a <em>deeper look</em> at the data", `Rebuilt from ${R.F01.extra.spoken} raw CMS claim lines`);
   k.layout(11.25, 1.2, "framed");
-  S.win(sh([[0, {o: 0, rx: 26, s: .86, y: 60}], [11.25, {o: 1, rx: 0, s: 1, y: 0}, 1.4], [27.2, {o: 0, s: .94, y: 40}, .55], [34.5, {o: 1, s: 1, y: 0}, .55], [38.6, {o: .22}, .35], [41.5, {o: 1}, .35], [47.4, {o: 1, s: .6, y: 150, rx: 0}, 1.0]]));
+  S.win(sh([[0, {o: 0, rx: 26, s: .86, y: 60}], [11.25, {o: 1, rx: 0, s: 1, y: 0}, 1.4], [27.2, {o: 0, s: .94, y: 40}, .55], [34.5, {o: 0, s: 1, y: 0}, .3], [38.6, {o: .22}, .35], [41.5, {o: 1}, .35], [47.4, {o: 1, s: .6, y: 150, rx: 0}, 1.0]]));
   k.cue(11.25, "whoosh", .8);
 
   head(13.8, 16.8, 1, "Step 1 · Two public <em>CMS</em> files");
@@ -215,8 +215,27 @@
 
   head(34.6, 38.4, 2, `Winning offers: <em>${x1(LO.median)}</em> to <em>${x1(HI.median)}</em> the QPA`, "Median winning offer ÷ QPA (qualifying payment amount), by service type");
   k.cam(34.4, 0, {sel: card("#of-cat"), top: true, pad: 14, zmax: 1.55});
-  k.cursor(35.6, .65, {sel: lastBar("#of-cat"), ax: .6});
-  k.cursor(38.1, .3, {hide: true});
+  // a clean, purpose-built chart: one bar per service type, sweeping out, then the two ends light up
+  const g8 = G(34.55, 38.45);
+  const PX = 60, PY = 400, PW = 960, RH = 56, LBL = 300, BX = 340, BW = 390, MX = HI.median / 100;
+  mk("", "glass", Object.assign(box(PX, PY, PW, 70 + BC.length * RH + 40), {background: "var(--s-panel)"}), g8);
+  const qx = PX + BX + BW / MX;
+  mk(`<div style="position:absolute;left:0;top:0;width:0;height:${BC.length * RH + 16}px;border-left:2px dashed rgba(100,116,139,.45)"></div>
+      <div style="position:absolute;left:-60px;top:-34px;width:120px;text-align:center;font:600 20px/1 var(--s-font);color:var(--s-mut)">QPA = 1×</div>`, "", box(qx, PY + 64), g8);
+  BC.forEach((c, i) => {
+    const t0 = 34.8 + i * .07, end = i === 0 || i === BC.length - 1, w = Math.max(6, BW * (c.median / 100) / MX);
+    const row = anim(mk("", "", box(PX, PY + 70 + i * RH, PW, RH), g8),
+      [[0, {o: 0, y: 12}], [t0, {o: 1, y: 0}, .45]].concat(end ? [] : [[36.5, {o: .35}, .45]]));
+    mk(`<span style="font:${end ? 650 : 500} 25px/1 var(--s-font);color:var(--s-ink)">${c.cat}</span>`, "", Object.assign(box(28, 15, LBL), {whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"}), row);
+    mk("", "", Object.assign(box(BX, 14, BW, 28), {background: "var(--s-empty)", borderRadius: "8px"}), row);
+    anim(mk("", "", Object.assign(box(BX, 14, 0, 28), {borderRadius: "8px", background: end ? "linear-gradient(90deg,#6366F1,#4F46E5)" : "var(--s-prov)"}), row),
+      [[0, {o: 1, w: 0}], [t0 + .1, {w: w}, .8]]);
+    anim(mk(`<span style="font:700 25px/1 var(--s-font);color:${end ? "var(--s-acc)" : "var(--s-ink)"}">${x1(c.median)}</span>`, "", box(BX + 14, 16), row),
+      [[0, {o: 0, x: 0}], [t0 + .1, {x: w}, .8], [t0 + .55, {o: 1}, .3]]);
+  });
+  [[0, "Lowest"], [BC.length - 1, "Highest"]].forEach(([i, s]) =>
+    anim(mk(`<span class="pill acc" style="font-size:20px;padding:4px 14px">${s}</span>`, "", box(PX + BX + BW + 110, PY + 70 + i * RH + 10), g8), pop(36.6 + (i ? .15 : 0))));
+  k.cue(36.6, "click");
 
   // =============================================================== 04 · what to do (38.6 - 47.6)
   head(38.6, 41.4, 3, "Before filing: check <em>eligibility</em>", "CMS's top reasons a dispute is ruled ineligible:");
