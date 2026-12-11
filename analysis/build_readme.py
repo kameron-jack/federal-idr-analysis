@@ -62,7 +62,7 @@ Period: {META['period']}. Unit: payment determination (one dispute), unless a fi
 2. **Prepare.** `analysis/prepare_data.py` reads only the columns the analysis needs. Party names are never loaded.
 3. **Join.** Each line item is matched to a CMS service type by service code, using CMS's own code ranges
    (Supplemental Table 14). {s('J01')}
-4. **Roll up.** Line items roll up to disputes. {s('G02')}
+4. **Aggregate.** Line items are aggregated to the dispute level. {s('G02')}
 5. **Count and check.** `analysis/run_analysis.py` writes every figure to a claims ledger (`outputs/claims.json`);
    `analysis/recompute_independent.py` recomputes the headline figures from the raw files by a separate route, and the
    build fails if they disagree. `analysis/export_results.py` writes `outputs/results.json`, the single file every

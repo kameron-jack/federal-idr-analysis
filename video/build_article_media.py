@@ -183,7 +183,7 @@ def a2_rebuild():
       <div style="display:flex;margin-top:80px">
         {step(1, .3, "Load CMS files", n0(j['rows_in']), "claim lines decided in Q3 and Q4 2025")}{arrow(.7)}
         {step(2, .8, "Join on service code", f"{n0(j['rows_out'])} out", f"same rows in and out · {R['J01']['display']} matched a service type")}{arrow(1.2)}
-        {step(3, 1.3, "Roll up to disputes", R['F02']['display'], f"decisions in the public file (CMS counts {n0(R['F04']['extra']['total'])})")}{arrow(1.7)}
+        {step(3, 1.3, "Aggregate to disputes", R['F02']['display'], f"decisions in the public file (CMS counts {n0(R['F04']['extra']['total'])})")}{arrow(1.7)}
         {step(4, 1.8, "Count who prevailed", R['F04']['display'], "to the provider side, same as CMS")}</div>
       <div class="card fu" style="--d:2.4s;margin-top:60px;padding:28px 34px;display:inline-flex;align-items:center;gap:24px">
         <span style="font:600 20px/1 var(--f);color:{DIM};letter-spacing:.1em">EXAMPLE JOIN</span>

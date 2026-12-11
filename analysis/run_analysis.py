@@ -209,7 +209,7 @@ def main():
             label="fact", display=f"{n_items:,}", definition="Rows in the OON Emergency & Non-Emergency and OON Air Ambulance CSV tabs of the 2025 Q3 and Q4 Federal IDR PUF.",
             filter="All rows. CMS excludes line items found ineligible, withdrawn or closed for administrative reasons.", rows=n_items, source=PUF,
             caveats=["One line item = one item or service under dispute. A batched dispute can have hundreds."])
-    L.claim("F02", f"They roll up to {N:,} payment determinations (disputes).", N, label="fact", display=f"{N:,}",
+    L.claim("F02", f"They aggregate to {N:,} payment determinations (disputes).", N, label="fact", display=f"{N:,}",
             definition="Distinct Dispute Number values across the line-item rows.", filter="All rows", rows=n_items, source=PUF,
             caveats=["Outcome, default status, practice size and time to decision are dispute-level fields and were identical on every line of each dispute (checked)."])
     k_prov, k_plan, k_split = int(d["prov"].sum()), int(d["plan"].sum()), int((d["outcome"] == "Split Decision").sum())
@@ -499,9 +499,9 @@ def receipts_and_robustness(L, li, d, dc, t14, dash, S, keep_cats, n_items, N, k
     mixed = {c: int((g[c].nunique() > 1).sum()) for c in ["outcome", "default", "size", "days"]}
     nr_items = int((li["outcome"].astype(str) == "N/R").sum())
     nr_disp = int(li.loc[li["outcome"].astype(str) == "N/R", "dispute"].nunique())
-    L.claim("G02", f"Rolling line items up to disputes loses nothing: {mixed['outcome']} disputes have different outcomes on different line items, and {mixed['default']} have mixed default flags. "
+    L.claim("G02", f"Aggregating line items to the dispute level loses nothing: {mixed['outcome']} disputes have different outcomes on different line items, and {mixed['default']} have mixed default flags. "
             f"{nr_items} line items ({nr_disp} disputes) have an outcome of N/R; they stay in the denominator and are not counted as provider wins.", mixed["outcome"], display=str(mixed["outcome"]),
-            label="fact", definition="Disputes whose line items carry more than one distinct value of the field. Roll-up rule: group by Dispute Number and take the dispute's value.",
+            label="fact", definition="Disputes whose line items carry more than one distinct value of the field. Aggregation rule: group by Dispute Number and take the dispute's value.",
             filter="All rows", rows=n_items, source=PUF, extra={"mixed": mixed, "nr_items": nr_items, "nr_disputes": nr_disp})
 
     # ---------------- J01 join receipt: service code -> CMS Table 14 CPT range (range join, many-to-one)

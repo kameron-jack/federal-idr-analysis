@@ -48,7 +48,7 @@
     },
     "F02": {
       "id": "F02",
-      "statement": "They roll up to 1,145,029 payment determinations (disputes).",
+      "statement": "They aggregate to 1,145,029 payment determinations (disputes).",
       "value": 1145029,
       "unit": "",
       "display": "1,145,029",
@@ -1927,13 +1927,13 @@
     },
     "G02": {
       "id": "G02",
-      "statement": "Rolling line items up to disputes loses nothing: 0 disputes have different outcomes on different line items, and 0 have mixed default flags. 2 line items (2 disputes) have an outcome of N/R; they stay in the denominator and are not counted as provider wins.",
+      "statement": "Aggregating line items to the dispute level loses nothing: 0 disputes have different outcomes on different line items, and 0 have mixed default flags. 2 line items (2 disputes) have an outcome of N/R; they stay in the denominator and are not counted as provider wins.",
       "value": 0,
       "unit": "",
       "display": "0",
       "ci": null,
       "ci_method": null,
-      "definition": "Disputes whose line items carry more than one distinct value of the field. Roll-up rule: group by Dispute Number and take the dispute's value.",
+      "definition": "Disputes whose line items carry more than one distinct value of the field. Aggregation rule: group by Dispute Number and take the dispute's value.",
       "filter": "All rows",
       "rows": 3007933,
       "source": {

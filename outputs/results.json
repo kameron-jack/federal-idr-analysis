@@ -68,7 +68,7 @@
       }
     },
     "F02": {
-      "statement": "They roll up to 1,145,029 payment determinations (disputes).",
+      "statement": "They aggregate to 1,145,029 payment determinations (disputes).",
       "value": 1145029,
       "display": "1,145,029",
       "unit": "",
@@ -1694,7 +1694,7 @@
       }
     },
     "G02": {
-      "statement": "Rolling line items up to disputes loses nothing: 0 disputes have different outcomes on different line items, and 0 have mixed default flags. 2 line items (2 disputes) have an outcome of N/R; they stay in the denominator and are not counted as provider wins.",
+      "statement": "Aggregating line items to the dispute level loses nothing: 0 disputes have different outcomes on different line items, and 0 have mixed default flags. 2 line items (2 disputes) have an outcome of N/R; they stay in the denominator and are not counted as provider wins.",
       "value": 0,
       "display": "0",
       "unit": "",

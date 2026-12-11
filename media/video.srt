@@ -24,7 +24,7 @@ Step 2 · Join on service code. 3,007,933 lines in, 3,007,933 out. Nothing dropp
 
 7
 00:00:21,700 --> 00:00:24,150
-Step 3 · Roll up to 1,145,029 disputes
+Step 3 · Aggregate to 1,145,029 disputes
 
 8
 00:00:24,300 --> 00:00:27,150

@@ -174,7 +174,7 @@
   k.cue(18.6, "click"); k.cue(19.5, "click"); k.cue(20.3, "click");
   k.cam(21.2, .8, {sel: "#lin-j", z: 1.28, dy: -70});
 
-  head(21.6, 24.0, 1, `Step 3 · Roll up to <em>${d("F02")}</em> disputes`);
+  head(21.6, 24.0, 1, `Step 3 · Aggregate to <em>${d("F02")}</em> disputes`);
   k.cam(21.5, .6, overview);
   k.cursor(21.6, .45, {sel: step(3)});
   k.click(22.15);

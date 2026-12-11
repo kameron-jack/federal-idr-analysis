@@ -382,7 +382,7 @@ main { counter-reset: fnd; }
   <h2 id="li-h">Where the numbers come from</h2>
   <p class="sub" id="lin-sub"></p>
   <div class="toggle" id="lin-steps" role="group" aria-label="Show the data lineage step by step">
-    <button type="button" data-lstep="1" aria-pressed="false">Two public files</button><button type="button" data-lstep="2" aria-pressed="false">Join on service code</button><button type="button" data-lstep="3" aria-pressed="true">Roll up to the headline</button>
+    <button type="button" data-lstep="1" aria-pressed="false">Two public files</button><button type="button" data-lstep="2" aria-pressed="false">Join on service code</button><button type="button" data-lstep="3" aria-pressed="true">Aggregate to the headline</button>
   </div>
   <div class="lin" id="lin" data-step="3">
     <svg class="lin-ar" id="lin-ar" aria-hidden="true"></svg>
@@ -600,7 +600,7 @@ document.querySelectorAll("[data-meta]:not([data-meta=as_of_pretty])").forEach(e
 document.querySelectorAll("[data-statement]").forEach(el => { const c = C[el.dataset.statement]; el.textContent = c.label === "recommendation" ? c.statement + " " + c.extra.why : c.statement; });
 $("#question").textContent = `Providers win ${C.F03.display} of federal IDR decisions. What's inside that number, and what should a practice check before filing?`;
 $("#summary").innerHTML = `Rebuilt from CMS's public files for July–December 2025: the provider side prevailed in <b>${esc(C.F03.display)}</b> of ${esc(C.F02.display)} payment determinations, matching CMS. But that share leaves out the <b>${esc(C.E02.display)}</b> of closed disputes ruled ineligible, default decisions barely move it, winning offers run at a median of <b>${esc(C.Q01.display)}</b> the QPA with a wide spread by service, and most decisions now come within 30 business days.`;
-$("#lin-sub").textContent = `CMS's line-item public use file, joined to CMS's own service-type table (supplemental Table 14) on the service code, then rolled up from line items to payment determinations. The rows below are one real dispute (${D.lineage.dispute}).`;
+$("#lin-sub").textContent = `CMS's line-item public use file, joined to CMS's own service-type table (supplemental Table 14) on the service code, then aggregated from line items to payment determinations. The rows below are one real dispute (${D.lineage.dispute}).`;
 $("#cx-sub").textContent = `From CMS's "Supplemental Background on the Federal IDR PUF, July 1 – December 31, 2025", released ${fmtDate(META.as_of)}. Each figure is matched against the PDF's text on every build.`;
 $("#sz-cav").textContent = C.P02.caveats[0] + " " + C.P01.caveats.join(" ");
 
